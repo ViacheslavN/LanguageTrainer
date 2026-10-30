@@ -1,0 +1,2858 @@
+{
+ "voice": "en-us",
+ "recognized": [
+  {
+   "tokens": [
+    "h",
+    "ɛ",
+    "l",
+    "oː"
+   ],
+   "normalized": [
+    "h",
+    "ɛ",
+    "l",
+    "o"
+   ]
+  },
+  {
+   "tokens": [
+    "oʊ"
+   ],
+   "normalized": [
+    "o",
+    "ʊ"
+   ]
+  },
+  {
+   "tokens": [
+    "ɹ"
+   ],
+   "normalized": [
+    "r"
+   ]
+  },
+  {
+   "tokens": [
+    "tʃ",
+    "iː",
+    "z"
+   ],
+   "normalized": [
+    "tʃ",
+    "i",
+    "z"
+   ]
+  },
+  {
+   "tokens": [
+    "ɚ",
+    "æ",
+    "ɾ",
+    "ᵻ"
+   ],
+   "normalized": [
+    "ə",
+    "a",
+    "r",
+    "ɪ"
+   ]
+  },
+  {
+   "tokens": [
+    "aɪ",
+    "ɐ"
+   ],
+   "normalized": [
+    "aɪ",
+    "a"
+   ]
+  },
+  {
+   "tokens": [],
+   "normalized": []
+  },
+  {
+   "tokens": [
+    "ˈh",
+    "ə",
+    "l",
+    "oʊ"
+   ],
+   "normalized": [
+    "h",
+    "ə",
+    "l",
+    "o"
+   ]
+  },
+  {
+   "tokens": [
+    "əʊ",
+    "ɝ",
+    "ɻ",
+    "ɨ",
+    "kʰ"
+   ],
+   "normalized": [
+    "o",
+    "ə",
+    "r",
+    "ɪ",
+    "k"
+   ]
+  },
+  {
+   "tokens": [
+    "n̩",
+    "ɪ̯"
+   ],
+   "normalized": [
+    "n",
+    "ɪ"
+   ]
+  },
+  {
+   "tokens": [
+    "d͡ʒ"
+   ],
+   "normalized": [
+    "d",
+    "ʒ"
+   ]
+  },
+  {
+   "tokens": [
+    "</s>",
+    "<s>"
+   ],
+   "normalized": [
+    "</s>",
+    "<s>"
+   ]
+  },
+  {
+   "tokens": [
+    "a",
+    "",
+    "b"
+   ],
+   "normalized": [
+    "a",
+    "b"
+   ]
+  }
+ ],
+ "espeak": "1.52.0",
+ "phonemizer": "3.3.2",
+ "sentences": [
+  {
+   "text": "Hello, how are you today?",
+   "words": [
+    {
+     "word": "Hello,",
+     "ipa": "h ə l oʊ",
+     "phones": [
+      "h",
+      "ə",
+      "l",
+      "o"
+     ]
+    },
+    {
+     "word": "how",
+     "ipa": "h aʊ",
+     "phones": [
+      "h",
+      "aʊ"
+     ]
+    },
+    {
+     "word": "are",
+     "ipa": "ɑːɹ",
+     "phones": [
+      "ɑ",
+      "r"
+     ]
+    },
+    {
+     "word": "you",
+     "ipa": "j uː",
+     "phones": [
+      "j",
+      "u"
+     ]
+    },
+    {
+     "word": "today?",
+     "ipa": "t ə d eɪ",
+     "phones": [
+      "t",
+      "ə",
+      "d",
+      "eɪ"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The quick brown fox jumps over the lazy dog.",
+   "words": [
+    {
+     "word": "The",
+     "ipa": "ð ə",
+     "phones": [
+      "ð",
+      "ə"
+     ]
+    },
+    {
+     "word": "quick",
+     "ipa": "k w ɪ k",
+     "phones": [
+      "k",
+      "w",
+      "ɪ",
+      "k"
+     ]
+    },
+    {
+     "word": "brown",
+     "ipa": "b ɹ aʊ n",
+     "phones": [
+      "b",
+      "r",
+      "aʊ",
+      "n"
+     ]
+    },
+    {
+     "word": "fox",
+     "ipa": "f ɑː k s",
+     "phones": [
+      "f",
+      "ɑ",
+      "k",
+      "s"
+     ]
+    },
+    {
+     "word": "jumps",
+     "ipa": "dʒ ʌ m p s",
+     "phones": [
+      "dʒ",
+      "ʌ",
+      "m",
+      "p",
+      "s"
+     ]
+    },
+    {
+     "word": "over",
+     "ipa": "oʊ v ɚ",
+     "phones": [
+      "o",
+      "v",
+      "ə"
+     ]
+    },
+    {
+     "word": "the",
+     "ipa": "ð ə",
+     "phones": [
+      "ð",
+      "ə"
+     ]
+    },
+    {
+     "word": "lazy",
+     "ipa": "l eɪ z i",
+     "phones": [
+      "l",
+      "eɪ",
+      "z",
+      "i"
+     ]
+    },
+    {
+     "word": "dog.",
+     "ipa": "d ɑː ɡ",
+     "phones": [
+      "d",
+      "ɑ",
+      "ɡ"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I'd like a cup of coffee, please.",
+   "words": [
+    {
+     "word": "I'd",
+     "ipa": "aɪ d",
+     "phones": [
+      "aɪ",
+      "d"
+     ]
+    },
+    {
+     "word": "like",
+     "ipa": "l aɪ k",
+     "phones": [
+      "l",
+      "aɪ",
+      "k"
+     ]
+    },
+    {
+     "word": "a",
+     "ipa": "eɪ",
+     "phones": [
+      "e",
+      "ɪ"
+     ]
+    },
+    {
+     "word": "cup",
+     "ipa": "k ʌ p",
+     "phones": [
+      "k",
+      "ʌ",
+      "p"
+     ]
+    },
+    {
+     "word": "of",
+     "ipa": "ʌ v",
+     "phones": [
+      "ʌ",
+      "v"
+     ]
+    },
+    {
+     "word": "coffee,",
+     "ipa": "k ɔ f i",
+     "phones": [
+      "k",
+      "ɔ",
+      "f",
+      "i"
+     ]
+    },
+    {
+     "word": "please.",
+     "ipa": "p l iː z",
+     "phones": [
+      "p",
+      "l",
+      "i",
+      "z"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "She sells seashells by the seashore.",
+   "words": [
+    {
+     "word": "She",
+     "ipa": "ʃ iː",
+     "phones": [
+      "ʃ",
+      "i"
+     ]
+    },
+    {
+     "word": "sells",
+     "ipa": "s ɛ l z",
+     "phones": [
+      "s",
+      "ɛ",
+      "l",
+      "z"
+     ]
+    },
+    {
+     "word": "seashells",
+     "ipa": "s iː ʃ ɛ l z",
+     "phones": [
+      "s",
+      "i",
+      "ʃ",
+      "ɛ",
+      "l",
+      "z"
+     ]
+    },
+    {
+     "word": "by",
+     "ipa": "b aɪ",
+     "phones": [
+      "b",
+      "aɪ"
+     ]
+    },
+    {
+     "word": "the",
+     "ipa": "ð ə",
+     "phones": [
+      "ð",
+      "ə"
+     ]
+    },
+    {
+     "word": "seashore.",
+     "ipa": "s iː ʃ ɔːɹ",
+     "phones": [
+      "s",
+      "i",
+      "ʃ",
+      "ɔɹ"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Peter Piper picked a peck of pickled peppers.",
+   "words": [
+    {
+     "word": "Peter",
+     "ipa": "p iː ɾ ɚ",
+     "phones": [
+      "p",
+      "i",
+      "r",
+      "ə"
+     ]
+    },
+    {
+     "word": "Piper",
+     "ipa": "p aɪ p ɚ",
+     "phones": [
+      "p",
+      "aɪ",
+      "p",
+      "ə"
+     ]
+    },
+    {
+     "word": "picked",
+     "ipa": "p ɪ k t",
+     "phones": [
+      "p",
+      "ɪ",
+      "k",
+      "t"
+     ]
+    },
+    {
+     "word": "a",
+     "ipa": "eɪ",
+     "phones": [
+      "e",
+      "ɪ"
+     ]
+    },
+    {
+     "word": "peck",
+     "ipa": "p ɛ k",
+     "phones": [
+      "p",
+      "ɛ",
+      "k"
+     ]
+    },
+    {
+     "word": "of",
+     "ipa": "ʌ v",
+     "phones": [
+      "ʌ",
+      "v"
+     ]
+    },
+    {
+     "word": "pickled",
+     "ipa": "p ɪ k əl d",
+     "phones": [
+      "p",
+      "ɪ",
+      "k",
+      "əl",
+      "d"
+     ]
+    },
+    {
+     "word": "peppers.",
+     "ipa": "p ɛ p ɚ z",
+     "phones": [
+      "p",
+      "ɛ",
+      "p",
+      "ə",
+      "z"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Could you tell me where the nearest train station is?",
+   "words": [
+    {
+     "word": "Could",
+     "ipa": "k ʊ d",
+     "phones": [
+      "k",
+      "ʊ",
+      "d"
+     ]
+    },
+    {
+     "word": "you",
+     "ipa": "j uː",
+     "phones": [
+      "j",
+      "u"
+     ]
+    },
+    {
+     "word": "tell",
+     "ipa": "t ɛ l",
+     "phones": [
+      "t",
+      "ɛ",
+      "l"
+     ]
+    },
+    {
+     "word": "me",
+     "ipa": "m iː",
+     "phones": [
+      "m",
+      "i"
+     ]
+    },
+    {
+     "word": "where",
+     "ipa": "w ɛɹ",
+     "phones": [
+      "w",
+      "ɛɹ"
+     ]
+    },
+    {
+     "word": "the",
+     "ipa": "ð ə",
+     "phones": [
+      "ð",
+      "ə"
+     ]
+    },
+    {
+     "word": "nearest",
+     "ipa": "n ɪ ɹ ɪ s t",
+     "phones": [
+      "n",
+      "ɪ",
+      "r",
+      "ɪ",
+      "s",
+      "t"
+     ]
+    },
+    {
+     "word": "train",
+     "ipa": "t ɹ eɪ n",
+     "phones": [
+      "t",
+      "r",
+      "eɪ",
+      "n"
+     ]
+    },
+    {
+     "word": "station",
+     "ipa": "s t eɪ ʃ ə n",
+     "phones": [
+      "s",
+      "t",
+      "eɪ",
+      "ʃ",
+      "ə",
+      "n"
+     ]
+    },
+    {
+     "word": "is?",
+     "ipa": "ɪ z",
+     "phones": [
+      "ɪ",
+      "z"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "It's a beautiful day in the neighbourhood.",
+   "words": [
+    {
+     "word": "It's",
+     "ipa": "ɪ t s",
+     "phones": [
+      "ɪ",
+      "t",
+      "s"
+     ]
+    },
+    {
+     "word": "a",
+     "ipa": "eɪ",
+     "phones": [
+      "e",
+      "ɪ"
+     ]
+    },
+    {
+     "word": "beautiful",
+     "ipa": "b j uː ɾ i f əl",
+     "phones": [
+      "b",
+      "j",
+      "u",
+      "r",
+      "i",
+      "f",
+      "əl"
+     ]
+    },
+    {
+     "word": "day",
+     "ipa": "d eɪ",
+     "phones": [
+      "d",
+      "eɪ"
+     ]
+    },
+    {
+     "word": "in",
+     "ipa": "ɪ n",
+     "phones": [
+      "ɪ",
+      "n"
+     ]
+    },
+    {
+     "word": "the",
+     "ipa": "ð ə",
+     "phones": [
+      "ð",
+      "ə"
+     ]
+    },
+    {
+     "word": "neighbourhood.",
+     "ipa": "n eɪ b ɚ h ʊ d",
+     "phones": [
+      "n",
+      "eɪ",
+      "b",
+      "ə",
+      "h",
+      "ʊ",
+      "d"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Don't worry, be happy!",
+   "words": [
+    {
+     "word": "Don't",
+     "ipa": "d oʊ n t",
+     "phones": [
+      "d",
+      "o",
+      "n",
+      "t"
+     ]
+    },
+    {
+     "word": "worry,",
+     "ipa": "w ʌ ɹ i",
+     "phones": [
+      "w",
+      "ʌ",
+      "r",
+      "i"
+     ]
+    },
+    {
+     "word": "be",
+     "ipa": "b iː",
+     "phones": [
+      "b",
+      "i"
+     ]
+    },
+    {
+     "word": "happy!",
+     "ipa": "h æ p i",
+     "phones": [
+      "h",
+      "a",
+      "p",
+      "i"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "We'll meet at 7:30 on Monday, the 21st of March.",
+   "words": [
+    {
+     "word": "We'll",
+     "ipa": "w iː l",
+     "phones": [
+      "w",
+      "i",
+      "l"
+     ]
+    },
+    {
+     "word": "meet",
+     "ipa": "m iː t",
+     "phones": [
+      "m",
+      "i",
+      "t"
+     ]
+    },
+    {
+     "word": "at",
+     "ipa": "æ t",
+     "phones": [
+      "a",
+      "t"
+     ]
+    },
+    {
+     "word": "7:30",
+     "ipa": "s ɛ v ə nθ ɜː ɾ i",
+     "phones": [
+      "s",
+      "ɛ",
+      "v",
+      "ə",
+      "nθ",
+      "ɜ",
+      "r",
+      "i"
+     ]
+    },
+    {
+     "word": "on",
+     "ipa": "ɔ n",
+     "phones": [
+      "ɔ",
+      "n"
+     ]
+    },
+    {
+     "word": "Monday,",
+     "ipa": "m ʌ n d eɪ",
+     "phones": [
+      "m",
+      "ʌ",
+      "n",
+      "d",
+      "eɪ"
+     ]
+    },
+    {
+     "word": "the",
+     "ipa": "ð ə",
+     "phones": [
+      "ð",
+      "ə"
+     ]
+    },
+    {
+     "word": "21st",
+     "ipa": "t w ɛ n t if ɜː s t",
+     "phones": [
+      "t",
+      "w",
+      "ɛ",
+      "n",
+      "t",
+      "if",
+      "ɜ",
+      "s",
+      "t"
+     ]
+    },
+    {
+     "word": "of",
+     "ipa": "ʌ v",
+     "phones": [
+      "ʌ",
+      "v"
+     ]
+    },
+    {
+     "word": "March.",
+     "ipa": "m ɑːɹ tʃ",
+     "phones": [
+      "m",
+      "ɑɹ",
+      "tʃ"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My phone number is 555-0199.",
+   "words": [
+    {
+     "word": "My",
+     "ipa": "m aɪ",
+     "phones": [
+      "m",
+      "aɪ"
+     ]
+    },
+    {
+     "word": "phone",
+     "ipa": "f oʊ n",
+     "phones": [
+      "f",
+      "o",
+      "n"
+     ]
+    },
+    {
+     "word": "number",
+     "ipa": "n ʌ m b ɚ",
+     "phones": [
+      "n",
+      "ʌ",
+      "m",
+      "b",
+      "ə"
+     ]
+    },
+    {
+     "word": "is",
+     "ipa": "ɪ z",
+     "phones": [
+      "ɪ",
+      "z"
+     ]
+    },
+    {
+     "word": "555-0199.",
+     "ipa": "f aɪ v h ʌ n d ɹ ɪ df ɪ f t if aɪ vd æ ʃz iə ɹ oʊ w ʌ n n aɪ n n aɪ n ",
+     "phones": [
+      "f",
+      "aɪ",
+      "v",
+      "h",
+      "ʌ",
+      "n",
+      "d",
+      "r",
+      "ɪ",
+      "df",
+      "ɪ",
+      "f",
+      "t",
+      "if",
+      "aɪ",
+      "vd",
+      "a",
+      "ʃz",
+      "iə",
+      "r",
+      "o",
+      "w",
+      "ʌ",
+      "n",
+      "n",
+      "aɪ",
+      "n",
+      "n",
+      "aɪ",
+      "n"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The price is $42.50, or €39.99 in Europe.",
+   "words": [
+    {
+     "word": "The",
+     "ipa": "ð ə",
+     "phones": [
+      "ð",
+      "ə"
+     ]
+    },
+    {
+     "word": "price",
+     "ipa": "p ɹ aɪ s",
+     "phones": [
+      "p",
+      "r",
+      "aɪ",
+      "s"
+     ]
+    },
+    {
+     "word": "is",
+     "ipa": "ɪ z",
+     "phones": [
+      "ɪ",
+      "z"
+     ]
+    },
+    {
+     "word": "$42.50,",
+     "ipa": "d ɑː l ɚf ɔːɹ ɾ it uːf ɪ f t i",
+     "phones": [
+      "d",
+      "ɑ",
+      "l",
+      "ɚf",
+      "ɔɹ",
+      "r",
+      "it",
+      "uf",
+      "ɪ",
+      "f",
+      "t",
+      "i"
+     ]
+    },
+    {
+     "word": "or",
+     "ipa": "ɔːɹ",
+     "phones": [
+      "ɔ",
+      "r"
+     ]
+    },
+    {
+     "word": "€39.99",
+     "ipa": "j ʊɹ ɹ oʊ zθ ɜː ɾ in aɪ nn aɪ n t in aɪ n",
+     "phones": [
+      "j",
+      "ʊɹ",
+      "r",
+      "o",
+      "zθ",
+      "ɜ",
+      "r",
+      "in",
+      "aɪ",
+      "nn",
+      "aɪ",
+      "n",
+      "t",
+      "in",
+      "aɪ",
+      "n"
+     ]
+    },
+    {
+     "word": "in",
+     "ipa": "ɪ n",
+     "phones": [
+      "ɪ",
+      "n"
+     ]
+    },
+    {
+     "word": "Europe.",
+     "ipa": "j ʊɹ ɹ ə p",
+     "phones": [
+      "j",
+      "ʊɹ",
+      "r",
+      "ə",
+      "p"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mr. Smith and Dr. Jones live on Baker St.",
+   "words": [
+    {
+     "word": "Mr.",
+     "ipa": "m ɪ s t ɚ",
+     "phones": [
+      "m",
+      "ɪ",
+      "s",
+      "t",
+      "ə"
+     ]
+    },
+    {
+     "word": "Smith",
+     "ipa": "s m ɪ θ",
+     "phones": [
+      "s",
+      "m",
+      "ɪ",
+      "θ"
+     ]
+    },
+    {
+     "word": "and",
+     "ipa": "æ n d",
+     "phones": [
+      "a",
+      "n",
+      "d"
+     ]
+    },
+    {
+     "word": "Dr.",
+     "ipa": "d ɑː k t ɚ",
+     "phones": [
+      "d",
+      "ɑ",
+      "k",
+      "t",
+      "ə"
+     ]
+    },
+    {
+     "word": "Jones",
+     "ipa": "dʒ oʊ n z",
+     "phones": [
+      "dʒ",
+      "o",
+      "n",
+      "z"
+     ]
+    },
+    {
+     "word": "live",
+     "ipa": "l aɪ v",
+     "phones": [
+      "l",
+      "aɪ",
+      "v"
+     ]
+    },
+    {
+     "word": "on",
+     "ipa": "ɔ n",
+     "phones": [
+      "ɔ",
+      "n"
+     ]
+    },
+    {
+     "word": "Baker",
+     "ipa": "b eɪ k ɚ",
+     "phones": [
+      "b",
+      "eɪ",
+      "k",
+      "ə"
+     ]
+    },
+    {
+     "word": "St.",
+     "ipa": "s ə n t",
+     "phones": [
+      "s",
+      "ə",
+      "n",
+      "t"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A three-year-old child ate twenty-five cookies.",
+   "words": [
+    {
+     "word": "A",
+     "ipa": "eɪ",
+     "phones": [
+      "e",
+      "ɪ"
+     ]
+    },
+    {
+     "word": "three-year-old",
+     "ipa": "θ ɹ iː j ɪ ɹ oʊ l d",
+     "phones": [
+      "θ",
+      "r",
+      "i",
+      "j",
+      "ɪ",
+      "r",
+      "o",
+      "l",
+      "d"
+     ]
+    },
+    {
+     "word": "child",
+     "ipa": "tʃ aɪ l d",
+     "phones": [
+      "tʃ",
+      "aɪ",
+      "l",
+      "d"
+     ]
+    },
+    {
+     "word": "ate",
+     "ipa": "eɪ t",
+     "phones": [
+      "eɪ",
+      "t"
+     ]
+    },
+    {
+     "word": "twenty-five",
+     "ipa": "t w ɛ n t i f aɪ v",
+     "phones": [
+      "t",
+      "w",
+      "ɛ",
+      "n",
+      "t",
+      "i",
+      "f",
+      "aɪ",
+      "v"
+     ]
+    },
+    {
+     "word": "cookies.",
+     "ipa": "k ʊ k i z",
+     "phones": [
+      "k",
+      "ʊ",
+      "k",
+      "i",
+      "z"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Oh, I see. Uh-huh. Hmm...",
+   "words": [
+    {
+     "word": "Oh,",
+     "ipa": "oʊ",
+     "phones": [
+      "o",
+      "ʊ"
+     ]
+    },
+    {
+     "word": "I",
+     "ipa": "aɪ",
+     "phones": [
+      "a",
+      "ɪ"
+     ]
+    },
+    {
+     "word": "see.",
+     "ipa": "s iː",
+     "phones": [
+      "s",
+      "i"
+     ]
+    },
+    {
+     "word": "Uh-huh.",
+     "ipa": "ʌ h ʌ",
+     "phones": [
+      "ʌ",
+      "h",
+      "ʌ"
+     ]
+    },
+    {
+     "word": "Hmm...",
+     "ipa": "h ə m",
+     "phones": [
+      "h",
+      "ə",
+      "m"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "\"Really?\" she asked. 'Yes,' he said.",
+   "words": [
+    {
+     "word": "\"Really?\"",
+     "ipa": "ɹ iə l i",
+     "phones": [
+      "r",
+      "iə",
+      "l",
+      "i"
+     ]
+    },
+    {
+     "word": "she",
+     "ipa": "ʃ iː",
+     "phones": [
+      "ʃ",
+      "i"
+     ]
+    },
+    {
+     "word": "asked.",
+     "ipa": "æ s k t",
+     "phones": [
+      "a",
+      "s",
+      "k",
+      "t"
+     ]
+    },
+    {
+     "word": "'Yes,'",
+     "ipa": "j ɛ s",
+     "phones": [
+      "j",
+      "ɛ",
+      "s"
+     ]
+    },
+    {
+     "word": "he",
+     "ipa": "h iː",
+     "phones": [
+      "h",
+      "i"
+     ]
+    },
+    {
+     "word": "said.",
+     "ipa": "s ɛ d",
+     "phones": [
+      "s",
+      "ɛ",
+      "d"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Wow — that's amazing… isn't it?",
+   "words": [
+    {
+     "word": "Wow",
+     "ipa": "w aʊ",
+     "phones": [
+      "w",
+      "aʊ"
+     ]
+    },
+    {
+     "word": "—",
+     "ipa": "",
+     "phones": []
+    },
+    {
+     "word": "that's",
+     "ipa": "ð æ t s",
+     "phones": [
+      "ð",
+      "a",
+      "t",
+      "s"
+     ]
+    },
+    {
+     "word": "amazing…",
+     "ipa": "ɐ m eɪ z ɪ ŋ",
+     "phones": [
+      "a",
+      "m",
+      "eɪ",
+      "z",
+      "ɪ",
+      "ŋ"
+     ]
+    },
+    {
+     "word": "isn't",
+     "ipa": "ɪ z ə n t",
+     "phones": [
+      "ɪ",
+      "z",
+      "ə",
+      "n",
+      "t"
+     ]
+    },
+    {
+     "word": "it?",
+     "ipa": "ɪ t",
+     "phones": [
+      "ɪ",
+      "t"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "thought though through tough cough bough",
+   "words": [
+    {
+     "word": "thought",
+     "ipa": "θ ɔː t",
+     "phones": [
+      "θ",
+      "ɔ",
+      "t"
+     ]
+    },
+    {
+     "word": "though",
+     "ipa": "ð oʊ",
+     "phones": [
+      "ð",
+      "o"
+     ]
+    },
+    {
+     "word": "through",
+     "ipa": "θ ɹ uː",
+     "phones": [
+      "θ",
+      "r",
+      "u"
+     ]
+    },
+    {
+     "word": "tough",
+     "ipa": "t ʌ f",
+     "phones": [
+      "t",
+      "ʌ",
+      "f"
+     ]
+    },
+    {
+     "word": "cough",
+     "ipa": "k ɔ f",
+     "phones": [
+      "k",
+      "ɔ",
+      "f"
+     ]
+    },
+    {
+     "word": "bough",
+     "ipa": "b aʊ",
+     "phones": [
+      "b",
+      "aʊ"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "think this thin these thing sing singer finger",
+   "words": [
+    {
+     "word": "think",
+     "ipa": "θ ɪ ŋ k",
+     "phones": [
+      "θ",
+      "ɪ",
+      "ŋ",
+      "k"
+     ]
+    },
+    {
+     "word": "this",
+     "ipa": "ð ɪ s",
+     "phones": [
+      "ð",
+      "ɪ",
+      "s"
+     ]
+    },
+    {
+     "word": "thin",
+     "ipa": "θ ɪ n",
+     "phones": [
+      "θ",
+      "ɪ",
+      "n"
+     ]
+    },
+    {
+     "word": "these",
+     "ipa": "ð iː z",
+     "phones": [
+      "ð",
+      "i",
+      "z"
+     ]
+    },
+    {
+     "word": "thing",
+     "ipa": "θ ɪ ŋ",
+     "phones": [
+      "θ",
+      "ɪ",
+      "ŋ"
+     ]
+    },
+    {
+     "word": "sing",
+     "ipa": "s ɪ ŋ",
+     "phones": [
+      "s",
+      "ɪ",
+      "ŋ"
+     ]
+    },
+    {
+     "word": "singer",
+     "ipa": "s ɪ ŋ ɚ",
+     "phones": [
+      "s",
+      "ɪ",
+      "ŋ",
+      "ə"
+     ]
+    },
+    {
+     "word": "finger",
+     "ipa": "f ɪ ŋ ɡ ɚ",
+     "phones": [
+      "f",
+      "ɪ",
+      "ŋ",
+      "ɡ",
+      "ə"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "measure pleasure vision beige garage",
+   "words": [
+    {
+     "word": "measure",
+     "ipa": "m ɛ ʒ ɚ",
+     "phones": [
+      "m",
+      "ɛ",
+      "ʒ",
+      "ə"
+     ]
+    },
+    {
+     "word": "pleasure",
+     "ipa": "p l ɛ ʒ ɚ",
+     "phones": [
+      "p",
+      "l",
+      "ɛ",
+      "ʒ",
+      "ə"
+     ]
+    },
+    {
+     "word": "vision",
+     "ipa": "v ɪ ʒ ə n",
+     "phones": [
+      "v",
+      "ɪ",
+      "ʒ",
+      "ə",
+      "n"
+     ]
+    },
+    {
+     "word": "beige",
+     "ipa": "b eɪ ʒ",
+     "phones": [
+      "b",
+      "eɪ",
+      "ʒ"
+     ]
+    },
+    {
+     "word": "garage",
+     "ipa": "ɡ ɚ ɹ ɑː ʒ",
+     "phones": [
+      "ɡ",
+      "ə",
+      "r",
+      "ɑ",
+      "ʒ"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "cat cut cot caught coat cute",
+   "words": [
+    {
+     "word": "cat",
+     "ipa": "k æ t",
+     "phones": [
+      "k",
+      "a",
+      "t"
+     ]
+    },
+    {
+     "word": "cut",
+     "ipa": "k ʌ t",
+     "phones": [
+      "k",
+      "ʌ",
+      "t"
+     ]
+    },
+    {
+     "word": "cot",
+     "ipa": "k ɑː t",
+     "phones": [
+      "k",
+      "ɑ",
+      "t"
+     ]
+    },
+    {
+     "word": "caught",
+     "ipa": "k ɔː t",
+     "phones": [
+      "k",
+      "ɔ",
+      "t"
+     ]
+    },
+    {
+     "word": "coat",
+     "ipa": "k oʊ t",
+     "phones": [
+      "k",
+      "o",
+      "t"
+     ]
+    },
+    {
+     "word": "cute",
+     "ipa": "k j uː t",
+     "phones": [
+      "k",
+      "j",
+      "u",
+      "t"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "bit beat bet bait bat but boot book",
+   "words": [
+    {
+     "word": "bit",
+     "ipa": "b ɪ t",
+     "phones": [
+      "b",
+      "ɪ",
+      "t"
+     ]
+    },
+    {
+     "word": "beat",
+     "ipa": "b iː t",
+     "phones": [
+      "b",
+      "i",
+      "t"
+     ]
+    },
+    {
+     "word": "bet",
+     "ipa": "b ɛ t",
+     "phones": [
+      "b",
+      "ɛ",
+      "t"
+     ]
+    },
+    {
+     "word": "bait",
+     "ipa": "b eɪ t",
+     "phones": [
+      "b",
+      "eɪ",
+      "t"
+     ]
+    },
+    {
+     "word": "bat",
+     "ipa": "b æ t",
+     "phones": [
+      "b",
+      "a",
+      "t"
+     ]
+    },
+    {
+     "word": "but",
+     "ipa": "b ʌ t",
+     "phones": [
+      "b",
+      "ʌ",
+      "t"
+     ]
+    },
+    {
+     "word": "boot",
+     "ipa": "b uː t",
+     "phones": [
+      "b",
+      "u",
+      "t"
+     ]
+    },
+    {
+     "word": "book",
+     "ipa": "b ʊ k",
+     "phones": [
+      "b",
+      "ʊ",
+      "k"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "red rid read lead led laid",
+   "words": [
+    {
+     "word": "red",
+     "ipa": "ɹ ɛ d",
+     "phones": [
+      "r",
+      "ɛ",
+      "d"
+     ]
+    },
+    {
+     "word": "rid",
+     "ipa": "ɹ ɪ d",
+     "phones": [
+      "r",
+      "ɪ",
+      "d"
+     ]
+    },
+    {
+     "word": "read",
+     "ipa": "ɹ iː d",
+     "phones": [
+      "r",
+      "i",
+      "d"
+     ]
+    },
+    {
+     "word": "lead",
+     "ipa": "l iː d",
+     "phones": [
+      "l",
+      "i",
+      "d"
+     ]
+    },
+    {
+     "word": "led",
+     "ipa": "l ɛ d",
+     "phones": [
+      "l",
+      "ɛ",
+      "d"
+     ]
+    },
+    {
+     "word": "laid",
+     "ipa": "l eɪ d",
+     "phones": [
+      "l",
+      "eɪ",
+      "d"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "very berry wary weary worry",
+   "words": [
+    {
+     "word": "very",
+     "ipa": "v ɛ ɹ i",
+     "phones": [
+      "v",
+      "ɛ",
+      "r",
+      "i"
+     ]
+    },
+    {
+     "word": "berry",
+     "ipa": "b ɛ ɹ i",
+     "phones": [
+      "b",
+      "ɛ",
+      "r",
+      "i"
+     ]
+    },
+    {
+     "word": "wary",
+     "ipa": "w ɛ ɹ i",
+     "phones": [
+      "w",
+      "ɛ",
+      "r",
+      "i"
+     ]
+    },
+    {
+     "word": "weary",
+     "ipa": "w ɪ ɹ i",
+     "phones": [
+      "w",
+      "ɪ",
+      "r",
+      "i"
+     ]
+    },
+    {
+     "word": "worry",
+     "ipa": "w ʌ ɹ i",
+     "phones": [
+      "w",
+      "ʌ",
+      "r",
+      "i"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "judge church cheese chair jam",
+   "words": [
+    {
+     "word": "judge",
+     "ipa": "dʒ ʌ dʒ",
+     "phones": [
+      "dʒ",
+      "ʌ",
+      "dʒ"
+     ]
+    },
+    {
+     "word": "church",
+     "ipa": "tʃ ɜː tʃ",
+     "phones": [
+      "tʃ",
+      "ɜ",
+      "tʃ"
+     ]
+    },
+    {
+     "word": "cheese",
+     "ipa": "tʃ iː z",
+     "phones": [
+      "tʃ",
+      "i",
+      "z"
+     ]
+    },
+    {
+     "word": "chair",
+     "ipa": "tʃ ɛɹ",
+     "phones": [
+      "tʃ",
+      "ɛɹ"
+     ]
+    },
+    {
+     "word": "jam",
+     "ipa": "dʒ æ m",
+     "phones": [
+      "dʒ",
+      "a",
+      "m"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "yes yet use your young",
+   "words": [
+    {
+     "word": "yes",
+     "ipa": "j ɛ s",
+     "phones": [
+      "j",
+      "ɛ",
+      "s"
+     ]
+    },
+    {
+     "word": "yet",
+     "ipa": "j ɛ t",
+     "phones": [
+      "j",
+      "ɛ",
+      "t"
+     ]
+    },
+    {
+     "word": "use",
+     "ipa": "j uː s",
+     "phones": [
+      "j",
+      "u",
+      "s"
+     ]
+    },
+    {
+     "word": "your",
+     "ipa": "j ʊɹ",
+     "phones": [
+      "j",
+      "ʊɹ"
+     ]
+    },
+    {
+     "word": "young",
+     "ipa": "j ʌ ŋ",
+     "phones": [
+      "j",
+      "ʌ",
+      "ŋ"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "water butter better letter",
+   "words": [
+    {
+     "word": "water",
+     "ipa": "w ɔː ɾ ɚ",
+     "phones": [
+      "w",
+      "ɔ",
+      "r",
+      "ə"
+     ]
+    },
+    {
+     "word": "butter",
+     "ipa": "b ʌ ɾ ɚ",
+     "phones": [
+      "b",
+      "ʌ",
+      "r",
+      "ə"
+     ]
+    },
+    {
+     "word": "better",
+     "ipa": "b ɛ ɾ ɚ",
+     "phones": [
+      "b",
+      "ɛ",
+      "r",
+      "ə"
+     ]
+    },
+    {
+     "word": "letter",
+     "ipa": "l ɛ ɾ ɚ",
+     "phones": [
+      "l",
+      "ɛ",
+      "r",
+      "ə"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "world girl bird word heard",
+   "words": [
+    {
+     "word": "world",
+     "ipa": "w ɜː l d",
+     "phones": [
+      "w",
+      "ɜ",
+      "l",
+      "d"
+     ]
+    },
+    {
+     "word": "girl",
+     "ipa": "ɡ ɜː l",
+     "phones": [
+      "ɡ",
+      "ɜ",
+      "l"
+     ]
+    },
+    {
+     "word": "bird",
+     "ipa": "b ɜː d",
+     "phones": [
+      "b",
+      "ɜ",
+      "d"
+     ]
+    },
+    {
+     "word": "word",
+     "ipa": "w ɜː d",
+     "phones": [
+      "w",
+      "ɜ",
+      "d"
+     ]
+    },
+    {
+     "word": "heard",
+     "ipa": "h ɜː d",
+     "phones": [
+      "h",
+      "ɜ",
+      "d"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "fire hire tire wire",
+   "words": [
+    {
+     "word": "fire",
+     "ipa": "f aɪɚ",
+     "phones": [
+      "f",
+      "aɪɚ"
+     ]
+    },
+    {
+     "word": "hire",
+     "ipa": "h aɪɚ",
+     "phones": [
+      "h",
+      "aɪɚ"
+     ]
+    },
+    {
+     "word": "tire",
+     "ipa": "t aɪɚ",
+     "phones": [
+      "t",
+      "aɪɚ"
+     ]
+    },
+    {
+     "word": "wire",
+     "ipa": "w aɪɚ",
+     "phones": [
+      "w",
+      "aɪɚ"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "car far star are our hour",
+   "words": [
+    {
+     "word": "car",
+     "ipa": "k ɑːɹ",
+     "phones": [
+      "k",
+      "ɑɹ"
+     ]
+    },
+    {
+     "word": "far",
+     "ipa": "f ɑːɹ",
+     "phones": [
+      "f",
+      "ɑɹ"
+     ]
+    },
+    {
+     "word": "star",
+     "ipa": "s t ɑːɹ",
+     "phones": [
+      "s",
+      "t",
+      "ɑɹ"
+     ]
+    },
+    {
+     "word": "are",
+     "ipa": "ɑːɹ",
+     "phones": [
+      "ɑ",
+      "r"
+     ]
+    },
+    {
+     "word": "our",
+     "ipa": "aʊ ɚ",
+     "phones": [
+      "aʊ",
+      "ə"
+     ]
+    },
+    {
+     "word": "hour",
+     "ipa": "aʊ ɚ",
+     "phones": [
+      "aʊ",
+      "ə"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I a an the of to in is it on",
+   "words": [
+    {
+     "word": "I",
+     "ipa": "aɪ",
+     "phones": [
+      "a",
+      "ɪ"
+     ]
+    },
+    {
+     "word": "a",
+     "ipa": "eɪ",
+     "phones": [
+      "e",
+      "ɪ"
+     ]
+    },
+    {
+     "word": "an",
+     "ipa": "æ n",
+     "phones": [
+      "a",
+      "n"
+     ]
+    },
+    {
+     "word": "the",
+     "ipa": "ð ə",
+     "phones": [
+      "ð",
+      "ə"
+     ]
+    },
+    {
+     "word": "of",
+     "ipa": "ʌ v",
+     "phones": [
+      "ʌ",
+      "v"
+     ]
+    },
+    {
+     "word": "to",
+     "ipa": "t uː",
+     "phones": [
+      "t",
+      "u"
+     ]
+    },
+    {
+     "word": "in",
+     "ipa": "ɪ n",
+     "phones": [
+      "ɪ",
+      "n"
+     ]
+    },
+    {
+     "word": "is",
+     "ipa": "ɪ z",
+     "phones": [
+      "ɪ",
+      "z"
+     ]
+    },
+    {
+     "word": "it",
+     "ipa": "ɪ t",
+     "phones": [
+      "ɪ",
+      "t"
+     ]
+    },
+    {
+     "word": "on",
+     "ipa": "ɔ n",
+     "phones": [
+      "ɔ",
+      "n"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "HELLO WORLD Hello World hello world",
+   "words": [
+    {
+     "word": "HELLO",
+     "ipa": "h ə l oʊ",
+     "phones": [
+      "h",
+      "ə",
+      "l",
+      "o"
+     ]
+    },
+    {
+     "word": "WORLD",
+     "ipa": "w ɜː l d",
+     "phones": [
+      "w",
+      "ɜ",
+      "l",
+      "d"
+     ]
+    },
+    {
+     "word": "Hello",
+     "ipa": "h ə l oʊ",
+     "phones": [
+      "h",
+      "ə",
+      "l",
+      "o"
+     ]
+    },
+    {
+     "word": "World",
+     "ipa": "w ɜː l d",
+     "phones": [
+      "w",
+      "ɜ",
+      "l",
+      "d"
+     ]
+    },
+    {
+     "word": "hello",
+     "ipa": "h ə l oʊ",
+     "phones": [
+      "h",
+      "ə",
+      "l",
+      "o"
+     ]
+    },
+    {
+     "word": "world",
+     "ipa": "w ɜː l d",
+     "phones": [
+      "w",
+      "ɜ",
+      "l",
+      "d"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "co-operation re-enter e-mail x-ray",
+   "words": [
+    {
+     "word": "co-operation",
+     "ipa": "k oʊ ɑː p ɚ ɹ eɪ ʃ ə n",
+     "phones": [
+      "k",
+      "o",
+      "ɑ",
+      "p",
+      "ə",
+      "r",
+      "eɪ",
+      "ʃ",
+      "ə",
+      "n"
+     ]
+    },
+    {
+     "word": "re-enter",
+     "ipa": "ɹ iː ɛ n t ɚ",
+     "phones": [
+      "r",
+      "i",
+      "ɛ",
+      "n",
+      "t",
+      "ə"
+     ]
+    },
+    {
+     "word": "e-mail",
+     "ipa": "iː m eɪ l",
+     "phones": [
+      "i",
+      "m",
+      "eɪ",
+      "l"
+     ]
+    },
+    {
+     "word": "x-ray",
+     "ipa": "ɛ k s ɹ eɪ",
+     "phones": [
+      "ɛ",
+      "k",
+      "s",
+      "r",
+      "eɪ"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "U.S.A. NASA FBI BBC iPhone",
+   "words": [
+    {
+     "word": "U.S.A.",
+     "ipa": "j uːɛ seɪ",
+     "phones": [
+      "j",
+      "uɛ",
+      "seɪ"
+     ]
+    },
+    {
+     "word": "NASA",
+     "ipa": "n æ s ɐ",
+     "phones": [
+      "n",
+      "a",
+      "s",
+      "a"
+     ]
+    },
+    {
+     "word": "FBI",
+     "ipa": "ɛ f b iː aɪ",
+     "phones": [
+      "ɛ",
+      "f",
+      "b",
+      "i",
+      "aɪ"
+     ]
+    },
+    {
+     "word": "BBC",
+     "ipa": "b iː b iː s iː",
+     "phones": [
+      "b",
+      "i",
+      "b",
+      "i",
+      "s",
+      "i"
+     ]
+    },
+    {
+     "word": "iPhone",
+     "ipa": "aɪf oʊ n",
+     "phones": [
+      "aɪf",
+      "o",
+      "n"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "1 2 3 10 100 1000 2026 3.14 1st 2nd 3rd 100%",
+   "words": [
+    {
+     "word": "1",
+     "ipa": "w ʌ n",
+     "phones": [
+      "w",
+      "ʌ",
+      "n"
+     ]
+    },
+    {
+     "word": "2",
+     "ipa": "t uː",
+     "phones": [
+      "t",
+      "u"
+     ]
+    },
+    {
+     "word": "3",
+     "ipa": "θ ɹ iː",
+     "phones": [
+      "θ",
+      "r",
+      "i"
+     ]
+    },
+    {
+     "word": "10",
+     "ipa": "t ɛ n",
+     "phones": [
+      "t",
+      "ɛ",
+      "n"
+     ]
+    },
+    {
+     "word": "100",
+     "ipa": "w ʌ n h ʌ n d ɹ ɪ d",
+     "phones": [
+      "w",
+      "ʌ",
+      "n",
+      "h",
+      "ʌ",
+      "n",
+      "d",
+      "r",
+      "ɪ",
+      "d"
+     ]
+    },
+    {
+     "word": "1000",
+     "ipa": "w ʌ nθ aʊ z ə n d",
+     "phones": [
+      "w",
+      "ʌ",
+      "nθ",
+      "aʊ",
+      "z",
+      "ə",
+      "n",
+      "d"
+     ]
+    },
+    {
+     "word": "2026",
+     "ipa": "t uːθ aʊ z ə n dt w ɛ n t is ɪ k s",
+     "phones": [
+      "t",
+      "uθ",
+      "aʊ",
+      "z",
+      "ə",
+      "n",
+      "dt",
+      "w",
+      "ɛ",
+      "n",
+      "t",
+      "is",
+      "ɪ",
+      "k",
+      "s"
+     ]
+    },
+    {
+     "word": "3.14",
+     "ipa": "θ ɹ iːf ɔːɹ t iː n",
+     "phones": [
+      "θ",
+      "r",
+      "if",
+      "ɔɹ",
+      "t",
+      "i",
+      "n"
+     ]
+    },
+    {
+     "word": "1st",
+     "ipa": "f ɜː s t",
+     "phones": [
+      "f",
+      "ɜ",
+      "s",
+      "t"
+     ]
+    },
+    {
+     "word": "2nd",
+     "ipa": "s ɛ k ə n d",
+     "phones": [
+      "s",
+      "ɛ",
+      "k",
+      "ə",
+      "n",
+      "d"
+     ]
+    },
+    {
+     "word": "3rd",
+     "ipa": "θ ɜː d",
+     "phones": [
+      "θ",
+      "ɜ",
+      "d"
+     ]
+    },
+    {
+     "word": "100%",
+     "ipa": "w ʌ n h ʌ n d ɹ ɪ dp ɚ s ɛ n t",
+     "phones": [
+      "w",
+      "ʌ",
+      "n",
+      "h",
+      "ʌ",
+      "n",
+      "d",
+      "r",
+      "ɪ",
+      "dp",
+      "ə",
+      "s",
+      "ɛ",
+      "n",
+      "t"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "can't won't shouldn't wouldn't they're we've you'll",
+   "words": [
+    {
+     "word": "can't",
+     "ipa": "k æ n t",
+     "phones": [
+      "k",
+      "a",
+      "n",
+      "t"
+     ]
+    },
+    {
+     "word": "won't",
+     "ipa": "w oʊ n t",
+     "phones": [
+      "w",
+      "o",
+      "n",
+      "t"
+     ]
+    },
+    {
+     "word": "shouldn't",
+     "ipa": "ʃ ʊ d ə n t",
+     "phones": [
+      "ʃ",
+      "ʊ",
+      "d",
+      "ə",
+      "n",
+      "t"
+     ]
+    },
+    {
+     "word": "wouldn't",
+     "ipa": "w ʊ d ə n t",
+     "phones": [
+      "w",
+      "ʊ",
+      "d",
+      "ə",
+      "n",
+      "t"
+     ]
+    },
+    {
+     "word": "they're",
+     "ipa": "ð eɪ ɚ",
+     "phones": [
+      "ð",
+      "eɪ",
+      "ə"
+     ]
+    },
+    {
+     "word": "we've",
+     "ipa": "w iː v",
+     "phones": [
+      "w",
+      "i",
+      "v"
+     ]
+    },
+    {
+     "word": "you'll",
+     "ipa": "j uː l",
+     "phones": [
+      "j",
+      "u",
+      "l"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "café naïve résumé façade",
+   "words": [
+    {
+     "word": "café",
+     "ipa": "k æ f eɪ",
+     "phones": [
+      "k",
+      "a",
+      "f",
+      "eɪ"
+     ]
+    },
+    {
+     "word": "naïve",
+     "ipa": "n aɪ iː v",
+     "phones": [
+      "n",
+      "aɪ",
+      "i",
+      "v"
+     ]
+    },
+    {
+     "word": "résumé",
+     "ipa": "ɹ ɛ z uː m eɪ",
+     "phones": [
+      "r",
+      "ɛ",
+      "z",
+      "u",
+      "m",
+      "eɪ"
+     ]
+    },
+    {
+     "word": "façade",
+     "ipa": "f ə s ɑː d",
+     "phones": [
+      "f",
+      "ə",
+      "s",
+      "ɑ",
+      "d"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "a , . ! ? - -- ... ( ) [ ] \" '",
+   "words": [
+    {
+     "word": "a",
+     "ipa": "eɪ",
+     "phones": [
+      "e",
+      "ɪ"
+     ]
+    },
+    {
+     "word": ",",
+     "ipa": "",
+     "phones": []
+    },
+    {
+     "word": ".",
+     "ipa": "",
+     "phones": []
+    },
+    {
+     "word": "!",
+     "ipa": "",
+     "phones": []
+    },
+    {
+     "word": "?",
+     "ipa": "",
+     "phones": []
+    },
+    {
+     "word": "-",
+     "ipa": "",
+     "phones": []
+    },
+    {
+     "word": "--",
+     "ipa": "",
+     "phones": []
+    },
+    {
+     "word": "...",
+     "ipa": "",
+     "phones": []
+    },
+    {
+     "word": "(",
+     "ipa": "",
+     "phones": []
+    },
+    {
+     "word": ")",
+     "ipa": "",
+     "phones": []
+    },
+    {
+     "word": "[",
+     "ipa": "",
+     "phones": []
+    },
+    {
+     "word": "]",
+     "ipa": "",
+     "phones": []
+    },
+    {
+     "word": "\"",
+     "ipa": "",
+     "phones": []
+    },
+    {
+     "word": "'",
+     "ipa": "",
+     "phones": []
+    }
+   ]
+  },
+  {
+   "text": "Ahh ok Ok OK yeah nah",
+   "words": [
+    {
+     "word": "Ahh",
+     "ipa": "ɑː",
+     "phones": [
+      "ɑ"
+     ]
+    },
+    {
+     "word": "ok",
+     "ipa": "oʊ k eɪ",
+     "phones": [
+      "o",
+      "k",
+      "eɪ"
+     ]
+    },
+    {
+     "word": "Ok",
+     "ipa": "oʊ k eɪ",
+     "phones": [
+      "o",
+      "k",
+      "eɪ"
+     ]
+    },
+    {
+     "word": "OK",
+     "ipa": "oʊ k eɪ",
+     "phones": [
+      "o",
+      "k",
+      "eɪ"
+     ]
+    },
+    {
+     "word": "yeah",
+     "ipa": "j ɛ h",
+     "phones": [
+      "j",
+      "ɛ",
+      "h"
+     ]
+    },
+    {
+     "word": "nah",
+     "ipa": "n ɑː",
+     "phones": [
+      "n",
+      "ɑ"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "privacy schedule tomato either neither",
+   "words": [
+    {
+     "word": "privacy",
+     "ipa": "p ɹ aɪ v ə s i",
+     "phones": [
+      "p",
+      "r",
+      "aɪ",
+      "v",
+      "ə",
+      "s",
+      "i"
+     ]
+    },
+    {
+     "word": "schedule",
+     "ipa": "s k ɛ dʒ uː l",
+     "phones": [
+      "s",
+      "k",
+      "ɛ",
+      "dʒ",
+      "u",
+      "l"
+     ]
+    },
+    {
+     "word": "tomato",
+     "ipa": "t ə m eɪ ɾ oʊ",
+     "phones": [
+      "t",
+      "ə",
+      "m",
+      "eɪ",
+      "r",
+      "o"
+     ]
+    },
+    {
+     "word": "either",
+     "ipa": "iː ð ɚ",
+     "phones": [
+      "i",
+      "ð",
+      "ə"
+     ]
+    },
+    {
+     "word": "neither",
+     "ipa": "n iː ð ɚ",
+     "phones": [
+      "n",
+      "i",
+      "ð",
+      "ə"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "February Wednesday library comfortable vegetable",
+   "words": [
+    {
+     "word": "February",
+     "ipa": "f ɛ b ɹ uː ɛ ɹ i",
+     "phones": [
+      "f",
+      "ɛ",
+      "b",
+      "r",
+      "u",
+      "ɛ",
+      "r",
+      "i"
+     ]
+    },
+    {
+     "word": "Wednesday",
+     "ipa": "w ɛ n z d eɪ",
+     "phones": [
+      "w",
+      "ɛ",
+      "n",
+      "z",
+      "d",
+      "eɪ"
+     ]
+    },
+    {
+     "word": "library",
+     "ipa": "l aɪ b ɹ ɛ ɹ i",
+     "phones": [
+      "l",
+      "aɪ",
+      "b",
+      "r",
+      "ɛ",
+      "r",
+      "i"
+     ]
+    },
+    {
+     "word": "comfortable",
+     "ipa": "k ʌ m f t ə b əl",
+     "phones": [
+      "k",
+      "ʌ",
+      "m",
+      "f",
+      "t",
+      "ə",
+      "b",
+      "əl"
+     ]
+    },
+    {
+     "word": "vegetable",
+     "ipa": "v ɛ dʒ ɪ ɾ ə b əl",
+     "phones": [
+      "v",
+      "ɛ",
+      "dʒ",
+      "ɪ",
+      "r",
+      "ə",
+      "b",
+      "əl"
+     ]
+    }
+   ]
+  }
+ ]
+}

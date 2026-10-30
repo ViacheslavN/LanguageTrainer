@@ -1,0 +1,118 @@
+LanguageTrainer - third-party notices
+=====================================
+
+LanguageTrainer includes, links or loads the components below. Each is used under
+its own license; the full texts are reproduced or referenced here. Ship this file
+with every binary distribution.
+
+
+1. Pronunciation scoring method (ported code) - MIT License
+-----------------------------------------------------------
+Core/Scoring/PronunciationScorer.cpp, the phone tokenizing and normalization in
+Core/Phonetics/IpaText.cpp and the English calibration (Core/Scoring/calibration_en.json)
+are ported from the phoneme pronunciation engine of Mimora
+(https://github.com/vikonix/Mimora):
+
+    MIT License
+    
+    Copyright (c) 2026 Valeriy Kovalev
+    
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+    
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+    
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+
+2. panphon 0.22.2 - MIT License
+-------------------------------
+The articulatory feature table in Core/Phonetics/PanphonTables.inc is generated from
+panphon (https://github.com/dmort27/panphon). Full text: Core/Phonetics/PANPHON_LICENSE.txt
+
+    Copyright (c) 2015 Carnegie Mellon University
+
+
+3. espeak-ng 1.52.0 - GNU General Public License v3.0 or later
+--------------------------------------------------------------
+espeak-ng.dll / libespeak-ng.so and espeak-ng-data are shipped unmodified next to the
+executable and loaded at run time. Source: https://github.com/espeak-ng/espeak-ng
+(tag 1.52.0). Full text: ThirdParty/espeak-ng/COPYING.
+LanguageTrainer is distributed as open source under a GPL-3.0-compatible license, so
+shipping espeak-ng with it meets the GPL as long as the espeak-ng source stays
+available (link above) and this notice and COPYING are included.
+
+
+4. ONNX Runtime - MIT License
+-----------------------------
+    Copyright (c) Microsoft Corporation
+https://github.com/microsoft/onnxruntime - LICENSE and ThirdPartyNotices.txt are in
+the ONNX Runtime package in ThirdParty/onnxruntime.
+
+
+5. nlohmann/json - MIT License
+------------------------------
+    Copyright (c) 2013-2025 Niels Lohmann
+https://github.com/nlohmann/json (license text at the top of ThirdParty/nlohmann/json.hpp).
+
+
+6. libsoxr - GNU Lesser General Public License v2.1 or later
+------------------------------------------------------------
+    Copyright (c) 2007-2018 robs@users.sourceforge.net
+https://sourceforge.net/projects/soxr/ (installed with vcpkg, linked statically).
+The LGPL's relinking requirement is met because LanguageTrainer's complete source
+code is public: anyone can rebuild it against a modified libsoxr.
+
+
+7. wav2vec2-xlsr-53-espeak-cv-ft model - Apache License 2.0
+-----------------------------------------------------------
+    facebook/wav2vec2-xlsr-53-espeak-cv-ft, Meta Platforms, Inc.
+https://huggingface.co/facebook/wav2vec2-xlsr-53-espeak-cv-ft - downloaded by the
+user, converted to ONNX locally; not part of the source tree.
+
+
+8. Windows Template Library (WTL) - Microsoft Public License (Ms-PL)
+--------------------------------------------------------------------
+Test application only (Core/Tests/TestAppWTL). https://sourceforge.net/projects/wtl/
+
+
+9. libcurl (Linux builds) - curl license (MIT/X derivative)
+-----------------------------------------------------------
+    Copyright (c) Daniel Stenberg, <daniel@haxx.se>, and many contributors
+https://curl.se/docs/copyright.html
+
+
+10. misaki 0.7.4 (ported code and data) - Apache License 2.0
+--------------------------------------------------------------
+    Copyright 2025 hexgrad
+Kokoro's English text front end in Core/Tts/English (MisakiG2P.cpp, MisakiTokens.cpp,
+EspeakFallback.cpp, KokoroText.cpp) is a C++ port of misaki/en.py and misaki/espeak.py and of
+the chunking in kokoro/pipeline.py; ThirdParty/misaki holds misaki's pronunciation
+dictionaries (us_/gb_ gold and silver JSON), shipped unmodified.
+https://github.com/hexgrad/misaki - full text: ThirdParty/misaki/LICENSE
+
+
+11. spaCy 3.8 English tokenizer data - MIT License
+--------------------------------------------------
+    Copyright (C) 2016-2024 ExplosionAI GmbH, 2016 spaCy GmbH, 2015 Matthew Honnibal
+Core/Tts/English/EnglishTextTables.inc holds tables generated from spaCy's English tokenizer
+(character classes, units, currencies, special cases); SpacyTokenizer.cpp follows the
+algorithm of spacy/tokenizer.pyx. https://github.com/explosion/spaCy
+
+
+12. Kokoro-82M v1.0 model - Apache License 2.0
+----------------------------------------------
+    hexgrad/Kokoro-82M; ONNX export onnx-community/Kokoro-82M-v1.0-ONNX
+https://huggingface.co/hexgrad/Kokoro-82M - downloaded by tools/download_kokoro.bat; not part
+of the source tree.

@@ -1,0 +1,28 @@
+{
+  "language": "en",
+  "phoneme_good": 0.065705,
+  "buckets": {
+    "cutpoints": [9.97, 12.12, 55.5, 79.5, 98.5],
+    "note": "score cutpoints for buckets 0..5; bucket = count of cutpoints a score clears. Fit from 400 human-graded English takes (isotonic score -> human mapping); the two lowest cutpoints come from the 33rd/67th percentiles of takes with word-level errors."
+  },
+  "bucket_to_percent": {
+    "0": [0, 30],
+    "1": [30, 55],
+    "2": [55, 75],
+    "3": [75, 90],
+    "4": [90, 95],
+    "5": [95, 100]
+  },
+  "_meta": {
+    "language": "en",
+    "espeak_ng": "1.52.0",
+    "espeak_voice": "en-us",
+    "recognizer": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+    "anchor_good_percentile": 75.0,
+    "anchor_n_native": 197,
+    "anchor_native_p50": 0.041667,
+    "anchor_native_p90": 0.091902,
+    "bucket_spearman_score_vs_human": 0.7257,
+    "bucket_n_labeled": 400
+  }
+}

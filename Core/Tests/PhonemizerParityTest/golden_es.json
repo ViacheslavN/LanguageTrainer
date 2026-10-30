@@ -1,0 +1,609 @@
+{
+ "voice": "es",
+ "recognized": [
+  {
+   "tokens": [
+    "h",
+    "ɛ",
+    "l",
+    "oː"
+   ],
+   "normalized": [
+    "h",
+    "ɛ",
+    "l",
+    "o"
+   ]
+  },
+  {
+   "tokens": [
+    "oʊ"
+   ],
+   "normalized": [
+    "o",
+    "ʊ"
+   ]
+  },
+  {
+   "tokens": [
+    "ɹ"
+   ],
+   "normalized": [
+    "r"
+   ]
+  },
+  {
+   "tokens": [
+    "tʃ",
+    "iː",
+    "z"
+   ],
+   "normalized": [
+    "tʃ",
+    "i",
+    "z"
+   ]
+  },
+  {
+   "tokens": [
+    "ɚ",
+    "æ",
+    "ɾ",
+    "ᵻ"
+   ],
+   "normalized": [
+    "ə",
+    "a",
+    "r",
+    "ɪ"
+   ]
+  },
+  {
+   "tokens": [
+    "aɪ",
+    "ɐ"
+   ],
+   "normalized": [
+    "aɪ",
+    "a"
+   ]
+  },
+  {
+   "tokens": [],
+   "normalized": []
+  },
+  {
+   "tokens": [
+    "ˈh",
+    "ə",
+    "l",
+    "oʊ"
+   ],
+   "normalized": [
+    "h",
+    "ə",
+    "l",
+    "o"
+   ]
+  },
+  {
+   "tokens": [
+    "əʊ",
+    "ɝ",
+    "ɻ",
+    "ɨ",
+    "kʰ"
+   ],
+   "normalized": [
+    "o",
+    "ə",
+    "r",
+    "ɪ",
+    "k"
+   ]
+  },
+  {
+   "tokens": [
+    "n̩",
+    "ɪ̯"
+   ],
+   "normalized": [
+    "n",
+    "ɪ"
+   ]
+  },
+  {
+   "tokens": [
+    "d͡ʒ"
+   ],
+   "normalized": [
+    "d",
+    "ʒ"
+   ]
+  },
+  {
+   "tokens": [
+    "</s>",
+    "<s>"
+   ],
+   "normalized": [
+    "</s>",
+    "<s>"
+   ]
+  },
+  {
+   "tokens": [
+    "a",
+    "",
+    "b"
+   ],
+   "normalized": [
+    "a",
+    "b"
+   ]
+  }
+ ],
+ "espeak": "1.52.0",
+ "phonemizer": "3.3.2",
+ "sentences": [
+  {
+   "text": "¿Dónde está la estación de tren?",
+   "words": [
+    {
+     "word": "¿Dónde",
+     "ipa": "d o n d e",
+     "phones": [
+      "d",
+      "o",
+      "n",
+      "d",
+      "e"
+     ]
+    },
+    {
+     "word": "está",
+     "ipa": "e s t a",
+     "phones": [
+      "e",
+      "s",
+      "t",
+      "a"
+     ]
+    },
+    {
+     "word": "la",
+     "ipa": "l a",
+     "phones": [
+      "l",
+      "a"
+     ]
+    },
+    {
+     "word": "estación",
+     "ipa": "e s t a θ j o n",
+     "phones": [
+      "e",
+      "s",
+      "t",
+      "a",
+      "θ",
+      "j",
+      "o",
+      "n"
+     ]
+    },
+    {
+     "word": "de",
+     "ipa": "d e",
+     "phones": [
+      "d",
+      "e"
+     ]
+    },
+    {
+     "word": "tren?",
+     "ipa": "t ɾ e n",
+     "phones": [
+      "t",
+      "r",
+      "e",
+      "n"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Me gustaría un café con leche, por favor.",
+   "words": [
+    {
+     "word": "Me",
+     "ipa": "m e",
+     "phones": [
+      "m",
+      "e"
+     ]
+    },
+    {
+     "word": "gustaría",
+     "ipa": "ɡ u s t a ɾ i a",
+     "phones": [
+      "ɡ",
+      "u",
+      "s",
+      "t",
+      "a",
+      "r",
+      "i",
+      "a"
+     ]
+    },
+    {
+     "word": "un",
+     "ipa": "u n",
+     "phones": [
+      "u",
+      "n"
+     ]
+    },
+    {
+     "word": "café",
+     "ipa": "k a f e",
+     "phones": [
+      "k",
+      "a",
+      "f",
+      "e"
+     ]
+    },
+    {
+     "word": "con",
+     "ipa": "k o n",
+     "phones": [
+      "k",
+      "o",
+      "n"
+     ]
+    },
+    {
+     "word": "leche,",
+     "ipa": "l e tʃ e",
+     "phones": [
+      "l",
+      "e",
+      "tʃ",
+      "e"
+     ]
+    },
+    {
+     "word": "por",
+     "ipa": "p o ɾ",
+     "phones": [
+      "p",
+      "o",
+      "r"
+     ]
+    },
+    {
+     "word": "favor.",
+     "ipa": "f a β o ɾ",
+     "phones": [
+      "f",
+      "a",
+      "β",
+      "o",
+      "r"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "El perro de San Roque no tiene rabo.",
+   "words": [
+    {
+     "word": "El",
+     "ipa": "e l",
+     "phones": [
+      "e",
+      "l"
+     ]
+    },
+    {
+     "word": "perro",
+     "ipa": "p e r o",
+     "phones": [
+      "p",
+      "e",
+      "r",
+      "o"
+     ]
+    },
+    {
+     "word": "de",
+     "ipa": "d e",
+     "phones": [
+      "d",
+      "e"
+     ]
+    },
+    {
+     "word": "San",
+     "ipa": "s a n",
+     "phones": [
+      "s",
+      "a",
+      "n"
+     ]
+    },
+    {
+     "word": "Roque",
+     "ipa": "r o k e",
+     "phones": [
+      "r",
+      "o",
+      "k",
+      "e"
+     ]
+    },
+    {
+     "word": "no",
+     "ipa": "n o",
+     "phones": [
+      "n",
+      "o"
+     ]
+    },
+    {
+     "word": "tiene",
+     "ipa": "t j e n e",
+     "phones": [
+      "t",
+      "j",
+      "e",
+      "n",
+      "e"
+     ]
+    },
+    {
+     "word": "rabo.",
+     "ipa": "r a β o",
+     "phones": [
+      "r",
+      "a",
+      "β",
+      "o"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Tres tristes tigres tragaban trigo en un trigal.",
+   "words": [
+    {
+     "word": "Tres",
+     "ipa": "t ɾ e s",
+     "phones": [
+      "t",
+      "r",
+      "e",
+      "s"
+     ]
+    },
+    {
+     "word": "tristes",
+     "ipa": "t ɾ i s t e s",
+     "phones": [
+      "t",
+      "r",
+      "i",
+      "s",
+      "t",
+      "e",
+      "s"
+     ]
+    },
+    {
+     "word": "tigres",
+     "ipa": "t i ɣ ɾ e s",
+     "phones": [
+      "t",
+      "i",
+      "ɣ",
+      "r",
+      "e",
+      "s"
+     ]
+    },
+    {
+     "word": "tragaban",
+     "ipa": "t ɾ a ɣ a β a n",
+     "phones": [
+      "t",
+      "r",
+      "a",
+      "ɣ",
+      "a",
+      "β",
+      "a",
+      "n"
+     ]
+    },
+    {
+     "word": "trigo",
+     "ipa": "t ɾ i ɣ o",
+     "phones": [
+      "t",
+      "r",
+      "i",
+      "ɣ",
+      "o"
+     ]
+    },
+    {
+     "word": "en",
+     "ipa": "e n",
+     "phones": [
+      "e",
+      "n"
+     ]
+    },
+    {
+     "word": "un",
+     "ipa": "u n",
+     "phones": [
+      "u",
+      "n"
+     ]
+    },
+    {
+     "word": "trigal.",
+     "ipa": "t ɾ i ɣ a l",
+     "phones": [
+      "t",
+      "r",
+      "i",
+      "ɣ",
+      "a",
+      "l"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Hoy es lunes, 21 de marzo de 2026.",
+   "words": [
+    {
+     "word": "Hoy",
+     "ipa": "oɪ",
+     "phones": [
+      "o",
+      "ɪ"
+     ]
+    },
+    {
+     "word": "es",
+     "ipa": "e s",
+     "phones": [
+      "e",
+      "s"
+     ]
+    },
+    {
+     "word": "lunes,",
+     "ipa": "l u n e s",
+     "phones": [
+      "l",
+      "u",
+      "n",
+      "e",
+      "s"
+     ]
+    },
+    {
+     "word": "21",
+     "ipa": "b eɪ n t i u n o",
+     "phones": [
+      "b",
+      "eɪ",
+      "n",
+      "t",
+      "i",
+      "u",
+      "n",
+      "o"
+     ]
+    },
+    {
+     "word": "de",
+     "ipa": "d e",
+     "phones": [
+      "d",
+      "e"
+     ]
+    },
+    {
+     "word": "marzo",
+     "ipa": "m a ɾ θ o",
+     "phones": [
+      "m",
+      "a",
+      "r",
+      "θ",
+      "o"
+     ]
+    },
+    {
+     "word": "de",
+     "ipa": "d e",
+     "phones": [
+      "d",
+      "e"
+     ]
+    },
+    {
+     "word": "2026.",
+     "ipa": "d o sm i lβ eɪ n t i s eɪ s",
+     "phones": [
+      "d",
+      "o",
+      "sm",
+      "i",
+      "lβ",
+      "eɪ",
+      "n",
+      "t",
+      "i",
+      "s",
+      "eɪ",
+      "s"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "¡Qué bonito día! ¿Verdad?",
+   "words": [
+    {
+     "word": "¡Qué",
+     "ipa": "k e",
+     "phones": [
+      "k",
+      "e"
+     ]
+    },
+    {
+     "word": "bonito",
+     "ipa": "b o n i t o",
+     "phones": [
+      "b",
+      "o",
+      "n",
+      "i",
+      "t",
+      "o"
+     ]
+    },
+    {
+     "word": "día!",
+     "ipa": "d i a",
+     "phones": [
+      "d",
+      "i",
+      "a"
+     ]
+    },
+    {
+     "word": "¿Verdad?",
+     "ipa": "b e ɾ ð a d",
+     "phones": [
+      "b",
+      "e",
+      "r",
+      "ð",
+      "a",
+      "d"
+     ]
+    }
+   ]
+  }
+ ]
+}

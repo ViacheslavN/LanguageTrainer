@@ -1,0 +1,9 @@
+**/cmake-*
+**/.idea
+**/.vs
+build/
+out/
+*.user
+/tools/.venv-export/
+/tools/.venv-check/
+/models/

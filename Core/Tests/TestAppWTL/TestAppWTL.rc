@@ -1,0 +1,165 @@
+#include "resource.h"
+#include <windows.h>
+#include <atlres.h>
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+/////////////////////////////////////////////////////////////////////////////
+// Menu
+
+IDR_MAINFRAME MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "E&xit",                       ID_APP_EXIT
+    END
+    POPUP "&Practice"
+    BEGIN
+        MENUITEM "&Practice...\tCtrl+P",        ID_PRACTICE_START
+    END
+    POPUP "&Models"
+    BEGIN
+        MENUITEM "&Download models...",         ID_MODELS_DOWNLOAD
+    END
+    POPUP "&Tools"
+    BEGIN
+        MENUITEM "&Settings...\tCtrl+,",        ID_TOOLS_SETTINGS
+    END
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Accelerators
+
+IDR_MAINFRAME ACCELERATORS
+BEGIN
+    VK_OEM_COMMA,   ID_TOOLS_SETTINGS,      VIRTKEY, CONTROL, NOINVERT
+    "P",            ID_PRACTICE_START,      VIRTKEY, CONTROL, NOINVERT
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Practice: the practice loop of Core/Session with the real devices and models
+
+IDD_PRACTICE DIALOGEX 0, 0, 400, 376
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Practice"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    GROUPBOX        "Practice text: its sentences are the phrases, in order",IDC_STATIC,7,7,386,62
+    EDITTEXT        IDC_PR_TEXT,15,19,370,44,ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    LTEXT           "Voice",IDC_STATIC,7,77,20,8
+    COMBOBOX        IDC_PR_VOICE,30,75,112,200,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Speed",IDC_STATIC,149,77,22,8
+    COMBOBOX        IDC_PR_SPEED,172,75,40,200,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "Play my take back",IDC_PR_PLAYBACK,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,222,76,76,10
+    CONTROL         "New voice each phrase",IDC_PR_RANDOM,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,302,76,91,10
+
+    GROUPBOX        "Phrase",IDC_STATIC,7,92,386,68
+    LTEXT           "",IDC_PR_PHRASE,15,103,370,22,SS_NOPREFIX
+    LTEXT           "",IDC_PR_TRANSLATION,15,127,370,9,SS_NOPREFIX | SS_ENDELLIPSIS
+    PUSHBUTTON      "Next phrase",IDC_PR_NEXT,15,140,58,14
+    PUSHBUTTON      "Listen",IDC_PR_LISTEN,76,140,44,14
+    PUSHBUTTON      "Slowly",IDC_PR_SLOW,123,140,44,14
+    DEFPUSHBUTTON   "Record  (Enter)",IDC_PR_RECORD,170,140,70,14
+    PUSHBUTTON      "My take",IDC_PR_MYTAKE,243,140,48,14
+    PUSHBUTTON      "Self-test",IDC_PR_SELFTEST,294,140,48,14
+    PUSHBUTTON      "Stop (Esc)",IDC_PR_STOP,345,140,40,14
+
+    LTEXT           "",IDC_PR_STATE,7,166,250,9,SS_NOPREFIX | SS_ENDELLIPSIS
+    CONTROL         "",IDC_PR_METER,"msctls_progress32",PBS_SMOOTH | WS_BORDER,262,166,131,8
+
+    GROUPBOX        "Result",IDC_STATIC,7,179,386,88
+    LTEXT           "",IDC_PR_SCORE,15,190,370,14,SS_NOPREFIX
+    LTEXT           "",IDC_PR_WORDS,15,207,370,18,SS_NOPREFIX
+    LTEXT           "",IDC_PR_WORKON,15,231,32,8
+    PUSHBUTTON      "-",IDC_PR_EXAMPLE1,48,229,62,14
+    PUSHBUTTON      "-",IDC_PR_EXAMPLE2,113,229,62,14
+    PUSHBUTTON      "-",IDC_PR_EXAMPLE3,178,229,62,14
+    LTEXT           "Say a word",IDC_STATIC,250,231,38,8
+    COMBOBOX        IDC_PR_WORD,290,229,58,200,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Say it",IDC_PR_SAYWORD,351,229,34,14
+    LTEXT           "",IDC_PR_STATS,15,250,370,10,SS_NOPREFIX | SS_ENDELLIPSIS
+
+    CONTROL         "",IDC_PR_HISTORY,"SysListView32",LVS_REPORT | LVS_SHOWSELALWAYS | LVS_SINGLESEL | WS_BORDER | WS_TABSTOP,7,272,386,68
+    LTEXT           "",IDC_PR_MESSAGE,7,344,386,9,SS_NOPREFIX | SS_ENDELLIPSIS
+    PUSHBUTTON      "Retry loading",IDC_PR_RETRY,7,356,60,14,NOT WS_VISIBLE
+    LTEXT           "Double-click a take in the list to hear it.",IDC_STATIC,72,359,200,8
+    PUSHBUTTON      "Close",IDC_PR_CLOSE,343,356,50,14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Models dialog: what is installed, download / convert the rest
+
+IDD_MODELS DIALOGEX 0, 0, 360, 318
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Models"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    GROUPBOX        "Models",IDC_STATIC,7,7,346,94
+    CONTROL         "",IDC_MODELS_LIST,"SysListView32",LVS_REPORT | LVS_SHOWSELALWAYS | LVS_SINGLESEL | WS_BORDER | WS_TABSTOP,15,19,330,56
+    LTEXT           "",IDC_MODELS_DETAILS,15,79,330,18,SS_NOPREFIX
+
+    GROUPBOX        "Where and how",IDC_STATIC,7,106,346,70
+    LTEXT           "Models folder",IDC_STATIC,15,121,60,8
+    EDITTEXT        IDC_MODELS_ROOT,80,119,220,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "Browse...",IDC_MODELS_ROOT_BROWSE,304,119,41,14
+    LTEXT           "Python (converting)",IDC_STATIC,15,139,64,8
+    EDITTEXT        IDC_MODELS_PYTHON,80,137,220,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "Browse...",IDC_MODELS_PYTHON_BROWSE,304,137,41,14
+    LTEXT           "Local copy (optional)",IDC_STATIC,15,157,64,8
+    EDITTEXT        IDC_MODELS_SEED,80,155,220,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "Browse...",IDC_MODELS_SEED_BROWSE,304,155,41,14
+
+    GROUPBOX        "Progress",IDC_STATIC,7,181,346,108
+    LTEXT           "",IDC_MODELS_STAGE,15,193,330,10,SS_NOPREFIX | SS_ENDELLIPSIS
+    CONTROL         "",IDC_MODELS_PROGRESS,"msctls_progress32",PBS_SMOOTH | WS_BORDER,15,205,330,9
+    LISTBOX         IDC_MODELS_LOG,15,219,330,64,LBS_NOINTEGRALHEIGHT | LBS_NOSEL | WS_VSCROLL | WS_HSCROLL | WS_BORDER
+
+    PUSHBUTTON      "Check again",IDC_MODELS_CHECK,7,297,60,14
+    DEFPUSHBUTTON   "Install",IDC_MODELS_INSTALL,239,297,60,14
+    PUSHBUTTON      "Close",IDCANCEL,303,297,50,14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Audio settings dialog (Teams-like "Devices" page)
+
+IDD_AUDIO_SETTINGS DIALOGEX 0, 0, 300, 454
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Settings - Audio devices"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    GROUPBOX        "Speaker",IDC_STATIC,7,7,286,50
+    COMBOBOX        IDC_SPEAKER_COMBO,15,21,270,200,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Play test sound",IDC_PLAY_TEST_SOUND,15,37,80,14
+
+    GROUPBOX        "Microphone",IDC_STATIC,7,62,286,64
+    COMBOBOX        IDC_MIC_COMBO,15,76,270,200,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Level",IDC_STATIC,15,95,22,8
+    CONTROL         "",IDC_MIC_LEVEL,"msctls_progress32",PBS_SMOOTH | WS_BORDER,40,94,245,9
+    LTEXT           "",IDC_MIC_STATUS,15,108,270,12
+
+    GROUPBOX        "Test",IDC_STATIC,7,131,286,98
+    LTEXT           "Test recording: 5 seconds, then played back. Record a phrase: stops 3 seconds after you finish speaking (at most 20 s), then played back as the recognizer will hear it (16 kHz).",IDC_STATIC,15,142,270,18
+    PUSHBUTTON      "Make a test recording",IDC_TEST_RECORDING,15,163,100,14
+    PUSHBUTTON      "Record a phrase",IDC_RECORD_PHRASE,121,163,90,14
+    LTEXT           "",IDC_TEST_STATUS,15,181,270,46
+
+    GROUPBOX        "Speech: recognition, score and the spoken phrase",IDC_STATIC,7,234,286,196
+    LTEXT           "Model folder (made by tools/export_wav2vec2.py). Each recorded phrase is recognized and scored against the phrase.",IDC_STATIC,15,245,270,16
+    EDITTEXT        IDC_ASR_MODEL_PATH,15,263,186,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "Browse...",IDC_ASR_BROWSE,205,263,40,14
+    PUSHBUTTON      "Load",IDC_ASR_LOAD,249,263,36,14
+    LTEXT           "",IDC_ASR_STATUS,15,281,270,10,SS_NOPREFIX
+    LTEXT           "Phrase",IDC_STATIC,15,296,26,8
+    EDITTEXT        IDC_ASR_PHRASE,44,294,241,14,ES_AUTOHSCROLL
+    LTEXT           "Voice",IDC_STATIC,15,313,22,8
+    COMBOBOX        IDC_TTS_VOICE,40,311,90,200,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Speak the phrase",IDC_TTS_SPEAK,134,310,70,14
+    LTEXT           "",IDC_TTS_STATUS,208,311,77,18,SS_NOPREFIX
+    LTEXT           "",IDC_ASR_EXPECTED,15,331,270,18,SS_NOPREFIX
+    PUSHBUTTON      "Recognize last phrase",IDC_ASR_RECOGNIZE,15,351,100,14
+    LTEXT           "",IDC_ASR_HEARD,15,368,270,16,SS_NOPREFIX
+    LTEXT           "",IDC_ASR_SCORE,15,386,270,40,SS_NOPREFIX
+
+    DEFPUSHBUTTON   "OK",IDOK,189,434,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,243,434,50,14
+END

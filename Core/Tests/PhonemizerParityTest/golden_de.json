@@ -1,0 +1,481 @@
+{
+ "voice": "de",
+ "recognized": [
+  {
+   "tokens": [
+    "h",
+    "ɛ",
+    "l",
+    "oː"
+   ],
+   "normalized": [
+    "h",
+    "ɛ",
+    "l",
+    "o"
+   ]
+  },
+  {
+   "tokens": [
+    "oʊ"
+   ],
+   "normalized": [
+    "o",
+    "ʊ"
+   ]
+  },
+  {
+   "tokens": [
+    "ɹ"
+   ],
+   "normalized": [
+    "r"
+   ]
+  },
+  {
+   "tokens": [
+    "tʃ",
+    "iː",
+    "z"
+   ],
+   "normalized": [
+    "tʃ",
+    "i",
+    "z"
+   ]
+  },
+  {
+   "tokens": [
+    "ɚ",
+    "æ",
+    "ɾ",
+    "ᵻ"
+   ],
+   "normalized": [
+    "ə",
+    "a",
+    "r",
+    "ɪ"
+   ]
+  },
+  {
+   "tokens": [
+    "aɪ",
+    "ɐ"
+   ],
+   "normalized": [
+    "aɪ",
+    "a"
+   ]
+  },
+  {
+   "tokens": [],
+   "normalized": []
+  },
+  {
+   "tokens": [
+    "ˈh",
+    "ə",
+    "l",
+    "oʊ"
+   ],
+   "normalized": [
+    "h",
+    "ə",
+    "l",
+    "o"
+   ]
+  },
+  {
+   "tokens": [
+    "əʊ",
+    "ɝ",
+    "ɻ",
+    "ɨ",
+    "kʰ"
+   ],
+   "normalized": [
+    "o",
+    "ə",
+    "r",
+    "ɪ",
+    "k"
+   ]
+  },
+  {
+   "tokens": [
+    "n̩",
+    "ɪ̯"
+   ],
+   "normalized": [
+    "n",
+    "ɪ"
+   ]
+  },
+  {
+   "tokens": [
+    "d͡ʒ"
+   ],
+   "normalized": [
+    "d",
+    "ʒ"
+   ]
+  },
+  {
+   "tokens": [
+    "</s>",
+    "<s>"
+   ],
+   "normalized": [
+    "</s>",
+    "<s>"
+   ]
+  },
+  {
+   "tokens": [
+    "a",
+    "",
+    "b"
+   ],
+   "normalized": [
+    "a",
+    "b"
+   ]
+  }
+ ],
+ "espeak": "1.52.0",
+ "phonemizer": "3.3.2",
+ "sentences": [
+  {
+   "text": "Wo ist der Bahnhof, bitte?",
+   "words": [
+    {
+     "word": "Wo",
+     "ipa": "v oː",
+     "phones": [
+      "v",
+      "o"
+     ]
+    },
+    {
+     "word": "ist",
+     "ipa": " ɪ s t",
+     "phones": [
+      "ɪ",
+      "s",
+      "t"
+     ]
+    },
+    {
+     "word": "der",
+     "ipa": "d ɛ ɾ",
+     "phones": [
+      "d",
+      "ɛ",
+      "r"
+     ]
+    },
+    {
+     "word": "Bahnhof,",
+     "ipa": "b ɑː n h oː f",
+     "phones": [
+      "b",
+      "ɑ",
+      "n",
+      "h",
+      "o",
+      "f"
+     ]
+    },
+    {
+     "word": "bitte?",
+     "ipa": "b ɪ t ə",
+     "phones": [
+      "b",
+      "ɪ",
+      "t",
+      "ə"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Ich hätte gern einen Kaffee mit Milch.",
+   "words": [
+    {
+     "word": "Ich",
+     "ipa": " ɪ ç",
+     "phones": [
+      "ɪ",
+      "ç"
+     ]
+    },
+    {
+     "word": "hätte",
+     "ipa": "h ɛ t ə",
+     "phones": [
+      "h",
+      "ɛ",
+      "t",
+      "ə"
+     ]
+    },
+    {
+     "word": "gern",
+     "ipa": "ɡ ɛ ɾ n",
+     "phones": [
+      "ɡ",
+      "ɛ",
+      "r",
+      "n"
+     ]
+    },
+    {
+     "word": "einen",
+     "ipa": " aɪ n ə n",
+     "phones": [
+      "aɪ",
+      "n",
+      "ə",
+      "n"
+     ]
+    },
+    {
+     "word": "Kaffee",
+     "ipa": "k a f eː",
+     "phones": [
+      "k",
+      "a",
+      "f",
+      "e"
+     ]
+    },
+    {
+     "word": "mit",
+     "ipa": "m ɪ t",
+     "phones": [
+      "m",
+      "ɪ",
+      "t"
+     ]
+    },
+    {
+     "word": "Milch.",
+     "ipa": "m ɪ l ç",
+     "phones": [
+      "m",
+      "ɪ",
+      "l",
+      "ç"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Fischers Fritz fischt frische Fische.",
+   "words": [
+    {
+     "word": "Fischers",
+     "ipa": "f ɪ ʃ ɜ s",
+     "phones": [
+      "f",
+      "ɪ",
+      "ʃ",
+      "ɜ",
+      "s"
+     ]
+    },
+    {
+     "word": "Fritz",
+     "ipa": "f r ɪ ts",
+     "phones": [
+      "f",
+      "r",
+      "ɪ",
+      "ts"
+     ]
+    },
+    {
+     "word": "fischt",
+     "ipa": "f ɪ ʃ t",
+     "phones": [
+      "f",
+      "ɪ",
+      "ʃ",
+      "t"
+     ]
+    },
+    {
+     "word": "frische",
+     "ipa": "f r ɪ ʃ ə",
+     "phones": [
+      "f",
+      "r",
+      "ɪ",
+      "ʃ",
+      "ə"
+     ]
+    },
+    {
+     "word": "Fische.",
+     "ipa": "f ɪ ʃ ə",
+     "phones": [
+      "f",
+      "ɪ",
+      "ʃ",
+      "ə"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Heute ist Montag, der 21. März 2026.",
+   "words": [
+    {
+     "word": "Heute",
+     "ipa": "h ɔø t ə",
+     "phones": [
+      "h",
+      "ɔø",
+      "t",
+      "ə"
+     ]
+    },
+    {
+     "word": "ist",
+     "ipa": " ɪ s t",
+     "phones": [
+      "ɪ",
+      "s",
+      "t"
+     ]
+    },
+    {
+     "word": "Montag,",
+     "ipa": "m oː n t ɑː k",
+     "phones": [
+      "m",
+      "o",
+      "n",
+      "t",
+      "ɑ",
+      "k"
+     ]
+    },
+    {
+     "word": "der",
+     "ipa": "d ɛ ɾ",
+     "phones": [
+      "d",
+      "ɛ",
+      "r"
+     ]
+    },
+    {
+     "word": "21.",
+     "ipa": " aɪ n ʊ n t ts v a n ts ɪ ç",
+     "phones": [
+      "aɪ",
+      "n",
+      "ʊ",
+      "n",
+      "t",
+      "ts",
+      "v",
+      "a",
+      "n",
+      "ts",
+      "ɪ",
+      "ç"
+     ]
+    },
+    {
+     "word": "März",
+     "ipa": "m ɛ ɾ ts",
+     "phones": [
+      "m",
+      "ɛ",
+      "r",
+      "ts"
+     ]
+    },
+    {
+     "word": "2026.",
+     "ipa": "ts v aɪt aʊ z ə n tz ɛ k s ʊ n t ts v a n ts ɪ ç",
+     "phones": [
+      "ts",
+      "v",
+      "aɪt",
+      "aʊ",
+      "z",
+      "ə",
+      "n",
+      "tz",
+      "ɛ",
+      "k",
+      "s",
+      "ʊ",
+      "n",
+      "t",
+      "ts",
+      "v",
+      "a",
+      "n",
+      "ts",
+      "ɪ",
+      "ç"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Größe, Straße, Mädchen, schön!",
+   "words": [
+    {
+     "word": "Größe,",
+     "ipa": "ɡ ɾ øː s ə",
+     "phones": [
+      "ɡ",
+      "r",
+      "ø",
+      "s",
+      "ə"
+     ]
+    },
+    {
+     "word": "Straße,",
+     "ipa": "ʃ t ɾ ɑː s ə",
+     "phones": [
+      "ʃ",
+      "t",
+      "r",
+      "ɑ",
+      "s",
+      "ə"
+     ]
+    },
+    {
+     "word": "Mädchen,",
+     "ipa": "m ɛː d ç ə n",
+     "phones": [
+      "m",
+      "ɛ",
+      "d",
+      "ç",
+      "ə",
+      "n"
+     ]
+    },
+    {
+     "word": "schön!",
+     "ipa": "ʃ øː n",
+     "phones": [
+      "ʃ",
+      "ø",
+      "n"
+     ]
+    }
+   ]
+  }
+ ]
+}
