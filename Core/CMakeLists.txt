@@ -16,6 +16,8 @@ cmake_minimum_required(VERSION 3.17)
 #   Models       model catalogue, downloads, hardware probe    ModelsLib
 #   Downloader   HTTP download, conversion, local model store  DownloaderLib
 #   Session      the practice loop                             SessionLib
+#   Dictation    reading a text aloud, dictation mode          DictationLib
+#   App          settings, shared devices and models, sessions  AppLib
 
 # Test apps (WasapiSmokeTest, RecorderApp). On by default; -DLANGUAGETRAINER_BUILD_TESTS=OFF to skip.
 option(LANGUAGETRAINER_BUILD_TESTS "Build Core tests" ON)
@@ -33,9 +35,11 @@ add_subdirectory(Translation)
 add_subdirectory(Models)
 add_subdirectory(Downloader)
 add_subdirectory(Session)
+add_subdirectory(Dictation)
+add_subdirectory(App)
 
 add_library(CoreLib INTERFACE)
-target_link_libraries(CoreLib INTERFACE SessionLib)
+target_link_libraries(CoreLib INTERFACE AppLib)
 
 
 add_subdirectory(Tests)

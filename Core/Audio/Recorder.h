@@ -48,7 +48,7 @@ namespace LanguageTrainer
 			{
 				float silenceThreshold = 0.01f;             // RMS strictly above it counts as speech
 				uint32_t silenceTimeoutMs = 3000;           // auto-stop after this much silence following speech
-				uint32_t maxLengthMs = 20000;               // hard limit of one take, in audio time
+				uint32_t maxLengthMs = 120000;              // hard limit of one take, in audio time (2 minutes)
 				uint32_t levelIntervalMs = 50;              // how often OnLevel() is called
 				uint32_t pollIntervalMs = 10;               // worker cadence: VAD granularity
 				uint32_t ringBufferMs = 2000;               // real-time -> worker buffer size

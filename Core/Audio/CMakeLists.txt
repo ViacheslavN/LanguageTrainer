@@ -27,6 +27,8 @@ set(SOURCE_FILES
 		AudioPlayer.cpp
 		AudioPlayerFactory.h
 		AudioPlayerFactory.cpp
+		AudioDeviceTester.h
+		AudioDeviceTester.cpp
 )
 
 set(WINDOWS_SOURCE_FILES

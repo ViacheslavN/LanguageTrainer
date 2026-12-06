@@ -33,3 +33,10 @@ option(GRAPHENGINE_BUILD_TESTS "Build CommonLib tests" OFF)
 
 add_subdirectory(CommonLib)
 add_subdirectory(Core)
+
+# The Qt 6 desktop application (UI/). Skipped with a warning when Qt is not installed;
+# -DLANGUAGETRAINER_BUILD_UI=OFF leaves it out.
+option(LANGUAGETRAINER_BUILD_UI "Build the Qt UI" ON)
+if(LANGUAGETRAINER_BUILD_UI)
+	add_subdirectory(UI)
+endif()

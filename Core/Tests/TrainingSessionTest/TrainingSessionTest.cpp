@@ -661,7 +661,7 @@ namespace
 		}
 		std::vector<audio::SAudioClipPtr> played = rig.player->Played();
 		CHECK(played.size() == 2 && played.back()->format.sampleRate == 16000);   // the take, before the analysis
-		CHECK(rig.recorder->lastParams.maxLengthMs == 20000);
+		CHECK(rig.recorder->lastParams.maxLengthMs == 120000);
 
 		SAttemptPtr b = rig.Take(2.0);
 		CHECK(b && b->repeatIndex == 1 && b->mark.text == "5");
