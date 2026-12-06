@@ -23,14 +23,13 @@ namespace LanguageTrainer
 		//
 		//   Your text  [ pasted text                                        ]
 		//   Voice [v]  Speed [v]
-		//   Dictation: Speed [v]  Say each part [v]  Pause to write [v]  [x] Hide the text
-		//              Pause after each word [v]  [x] Say the punctuation marks
+		//   Dictation: Speed [v]  Words at a time [v]  Pause to write [v]  [x] Hide the text
+		//              Say each part [v]  Pause after each word [v]  [x] Say the punctuation marks
 		//   [Listen] [Dictation] [Stop]
 		//   what is being read: sentence 3 of 12, part 2 of 3
 		//
-		// Listen reads the text at the usual pace. Dictation reads it the way a teacher does:
-		// part by part, slowly and repeated, a pause after every word, the punctuation marks
-		// by name, and time to write after each part.
+		// Listen reads the text at the usual pace. Dictation reads a few words at a time,
+		// slowly, leaves time to write them, and says the punctuation marks by name.
 		// Keys (while the view is shown): Ctrl+L listen, Ctrl+D dictation, Esc stop.
 		class CDictationView : public QWidget
 		{
@@ -78,6 +77,7 @@ namespace LanguageTrainer
 			QComboBox* m_repeats = nullptr;
 			QComboBox* m_pause = nullptr;
 			QComboBox* m_wordPause = nullptr;
+			QComboBox* m_partWords = nullptr;
 			QCheckBox* m_punctuation = nullptr;
 			QCheckBox* m_hideText = nullptr;
 			QPushButton* m_listen = nullptr;

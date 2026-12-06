@@ -101,8 +101,12 @@ namespace LanguageTrainer
 			dictationRow->addWidget(new QLabel(tr("Speed")));
 			dictationRow->addWidget(m_dictationSpeed);
 			dictationRow->addSpacing(12);
-			dictationRow->addWidget(new QLabel(tr("Say each part")));
-			dictationRow->addWidget(m_repeats);
+			m_partWords = new QComboBox;
+			for (int words = 2; words <= 6; ++words)
+				m_partWords->addItem(tr("%1").arg(words), words);
+			m_partWords->setToolTip(tr("How many words are said in one go, at most."));
+			dictationRow->addWidget(new QLabel(tr("Words at a time")));
+			dictationRow->addWidget(m_partWords);
 			dictationRow->addSpacing(12);
 			dictationRow->addWidget(new QLabel(tr("Pause to write")));
 			dictationRow->addWidget(m_pause);
@@ -110,16 +114,19 @@ namespace LanguageTrainer
 			dictationRow->addWidget(m_hideText);
 			dictationRow->addStretch(1);
 
-			// the way a teacher dictates
+			// stricter ways
 			m_wordPause = new QComboBox;
 			m_wordPause->addItem(tr("none"), 0);
 			for (int tenths : { 5, 10, 15, 20, 30 })
 				m_wordPause->addItem(tr("%1 s").arg(tenths / 10.0), tenths);
-			m_wordPause->setToolTip(tr("The silence after every word. With \"none\" a part is read in one go."));
+			m_wordPause->setToolTip(tr("With \"none\" the words of a part are said together, as in speech. Otherwise every word is said by itself with this silence after it."));
 			m_punctuation = new QCheckBox(tr("Say the punctuation marks"));
 			m_punctuation->setToolTip(tr("Reads the marks by name: comma, full stop, question mark, open bracket, quotes."));
 			QHBoxLayout* teacherRow = new QHBoxLayout;
 			teacherRow->addSpacing(dictationLabel->sizeHint().width() + teacherRow->spacing());
+			teacherRow->addWidget(new QLabel(tr("Say each part")));
+			teacherRow->addWidget(m_repeats);
+			teacherRow->addSpacing(12);
 			teacherRow->addWidget(new QLabel(tr("Pause after each word")));
 			teacherRow->addWidget(m_wordPause);
 			teacherRow->addSpacing(12);
@@ -171,7 +178,7 @@ namespace LanguageTrainer
 			connect(m_stop, &QPushButton::clicked, this, &CDictationView::OnStop);
 			connect(m_retry, &QPushButton::clicked, this, &CDictationView::OnRetry);
 			connect(m_voice, &QComboBox::activated, this, &CDictationView::OnVoiceChanged);
-			for (QComboBox* combo : { m_speed, m_dictationSpeed, m_repeats, m_pause, m_wordPause })
+			for (QComboBox* combo : { m_speed, m_dictationSpeed, m_repeats, m_pause, m_wordPause, m_partWords })
 				connect(combo, &QComboBox::activated, this, &CDictationView::OnSetupChanged);
 			connect(m_punctuation, &QCheckBox::clicked, this, &CDictationView::OnSetupChanged);
 
@@ -252,10 +259,12 @@ namespace LanguageTrainer
 		{
 			const SDictationSetup setup = m_dictation->GetSetup();
 			SelectPercent(m_speed, setup.speed, 100);
-			SelectPercent(m_dictationSpeed, setup.dictationSpeed, 80);
+			SelectPercent(m_dictationSpeed, setup.dictationSpeed, 70);
 			const int repeats = m_repeats->findData(int(setup.repeats));
 			m_repeats->setCurrentIndex(repeats >= 0 ? repeats : m_repeats->count() - 1);
 			m_pause->setCurrentIndex(m_pause->findData(int(setup.pause)));
+			const int words = m_partWords->findData(int(setup.partWords));
+			m_partWords->setCurrentIndex(words >= 0 ? words : m_partWords->count() - 1);
 			// the nearest step of the pause after a word
 			int nearest = 0;
 			for (int i = 1; i < m_wordPause->count(); ++i)
@@ -296,6 +305,7 @@ namespace LanguageTrainer
 				setup.repeats = unsigned(m_repeats->currentData().toInt());
 				setup.pause = SDictationSetup::EPause(m_pause->currentData().toInt());
 				setup.wordPause = m_wordPause->currentData().toInt() / 10.0;
+				setup.partWords = unsigned(m_partWords->currentData().toInt());
 				if (m_canSpeakPunctuation)
 					setup.speakPunctuation = m_punctuation->isChecked();
 				m_dictation->SetSetup(setup);
@@ -358,7 +368,7 @@ namespace LanguageTrainer
 			{
 				for (QWidget* widget : { static_cast<QWidget*>(m_listen), static_cast<QWidget*>(m_dictate), static_cast<QWidget*>(m_stop),
 					static_cast<QWidget*>(m_voice), static_cast<QWidget*>(m_speed), static_cast<QWidget*>(m_dictationSpeed),
-					static_cast<QWidget*>(m_repeats), static_cast<QWidget*>(m_pause), static_cast<QWidget*>(m_wordPause),
+					static_cast<QWidget*>(m_repeats), static_cast<QWidget*>(m_pause), static_cast<QWidget*>(m_wordPause), static_cast<QWidget*>(m_partWords),
 					static_cast<QWidget*>(m_punctuation) })
 					widget->setEnabled(false);
 				m_retry->setVisible(!m_openError.isEmpty());
@@ -401,7 +411,7 @@ namespace LanguageTrainer
 			m_dictate->setEnabled(true);
 			m_stop->setEnabled(reading);
 			// the pace is taken when a reading starts
-			for (QComboBox* combo : { m_speed, m_dictationSpeed, m_repeats, m_pause, m_wordPause })
+			for (QComboBox* combo : { m_speed, m_dictationSpeed, m_repeats, m_pause, m_wordPause, m_partWords })
 				combo->setEnabled(!reading);
 			m_punctuation->setEnabled(!reading && m_canSpeakPunctuation);
 			m_voice->setEnabled(!reading && m_voice->count() > 0);

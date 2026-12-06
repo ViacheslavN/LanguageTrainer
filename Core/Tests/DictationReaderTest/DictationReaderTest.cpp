@@ -175,7 +175,10 @@ namespace
 			language->ttsVoice = "v1";
 			config.language = language;
 			config.pauseScale = 0.0;
-			// the plain reading; the teacher's way is switched on by the tests of it
+			// plain parts of up to five words, said twice; the tests of the other ways change this
+			config.options.partWords = 5;
+			config.options.repeats = 2;
+			config.options.dictationSpeed = 0.8;
 			config.options.wordPause = 0.0;
 			config.options.speakPunctuation = false;
 		}
@@ -299,8 +302,9 @@ namespace
 		rig.English();
 		const common::SLanguageProfilePtr americanProfile = rig.config.language;   // kept: the rig takes another below
 		const common::SLanguageProfile& american = *americanProfile;
-		SDictationOptions options;   // the defaults: word by word, the marks are said
-		CHECK(options.wordPause > 0.0 && options.speakPunctuation);
+		SDictationOptions options;
+		CHECK(options.wordPause == 0.0 && options.speakPunctuation && options.repeats == 1 && options.partWords == 3);
+		options.wordPause = 1.0;   // word by word first
 		CHECK(CanSpeakPunctuation(american));
 		bool quote = false;
 		CHECK((PlanPart("When it rains,", options, american, quote) == TPieces{ { "When", false }, { "it", false }, { "rains", false }, { "comma", true } }));
@@ -359,6 +363,7 @@ namespace
 		rig.English(true);
 		rig.config.options = SDictationOptions();
 		rig.config.options.repeats = 2;
+		rig.config.options.wordPause = 1.0;
 		IDictationReaderPtr reader = rig.Reader();
 		CHECK(reader->Start("Yes, we stay. No, we go.", EReadMode::Dictation));
 		CHECK(WaitFor([&]() { return reader->GetStatus().finished; }));
@@ -369,6 +374,39 @@ namespace
 		for (const std::string& text : rig.log->synthesized)
 			commas += text.rfind("comma@", 0) == 0;
 		CHECK(commas == 1 && rig.log->synthesized.size() == 8);   // Yes comma we stay "full stop" No we go
+	}
+
+	// The defaults, as in recorded dictations for learners: two or three words said once,
+	// time to write them, the mark named after that time, then the next words.
+	void TestDefaultDictation()
+	{
+		SRig rig;
+		rig.English();
+		rig.config.options = SDictationOptions();
+		IDictationReaderPtr reader = rig.Reader();
+		CHECK(reader->Start("When it rains, we always stay at home.", EReadMode::Dictation));
+		CHECK(WaitFor([&]() { return reader->GetStatus().finished; }));
+		CHECK((rig.log->Played() == TStrings{ "When it rains,", "comma", "we always stay", "at home.", "period" }));
+		{
+			std::lock_guard<std::mutex> lock(rig.log->mutex);
+			CHECK(rig.log->synthesized.front() == "When it rains,@0.70/v1");
+		}
+
+		// the time to write follows the words, not the mark: with real pauses the reader is
+		// still waiting after the first words when the mark has not been said yet
+		rig.config.pauseScale = 1.0;      // words of 0.1 s: 0.1 * 4 + 1 = 1.4 s to write
+		reader = rig.Reader();
+		{
+			std::lock_guard<std::mutex> lock(rig.log->mutex);
+			rig.log->played.clear();
+		}
+		CHECK(reader->Start("When it rains, we stay.", EReadMode::Dictation));
+		CHECK(WaitFor([&]() { return reader->GetStatus().state == EReaderState::Pausing; }));
+		std::this_thread::sleep_for(std::chrono::milliseconds(400));
+		CHECK((rig.log->Played() == TStrings{ "When it rains," }));
+		CHECK(WaitFor([&]() { return rig.log->Played().size() >= 2; }));
+		CHECK(rig.log->Played()[1] == "comma");
+		reader->Stop();
 	}
 
 	// The pause after a word is real time between the words.
@@ -395,7 +433,7 @@ namespace
 	void TestPausesAndStop()
 	{
 		SRig rig;
-		rig.config.pauseScale = 1.0;      // a part of 0.1 s: 0.1 * 1.2 + 1.0 = 1.12 s to write
+		rig.config.pauseScale = 1.0;      // a part of 0.1 s: 0.1 * 4 + 1 = 1.4 s to write
 		rig.config.options.repeats = 1;
 		IDictationReaderPtr reader = rig.Reader();
 		CHECK(reader->Start("One two three.", EReadMode::Dictation));
@@ -485,6 +523,7 @@ int main()
 	TestDictationStartsAtOnce();
 	TestPlanPart();
 	TestTeacherDictation();
+	TestDefaultDictation();
 	TestWordPause();
 	TestPausesAndStop();
 	TestFailures();

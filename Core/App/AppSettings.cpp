@@ -86,6 +86,8 @@ namespace LanguageTrainer
 					return found != object.end() && found->is_object() ? &*found : nullptr;
 				}
 
+				enum { DictationStyle = 2 };   // see FromJson
+
 				// Keeps 'candidate' when it is valid, else the default.
 				template <typename T>
 				T ValidOrDefault(const T& candidate)
@@ -135,15 +137,22 @@ namespace LanguageTrainer
 						{
 							dictation::SDictationOptions value;
 							std::string pause;
+							// The way of dictating changed (style 2: a few words said once, a long
+							// pause): values saved for the earlier way would bring it back.
+							uint32_t style = 0;
+							Read(*dictation, "style", style);
 							Read(*dictation, "speed", value.speed);
-							Read(*dictation, "dictationSpeed", value.dictationSpeed);
-							Read(*dictation, "repeats", value.repeats);
-							Read(*dictation, "pause", pause);
-							dictation::ParsePause(pause, value.pause);
-							Read(*dictation, "wordPause", value.wordPause);
-							Read(*dictation, "speakPunctuation", value.speakPunctuation);
-							Read(*dictation, "partWords", value.partWords);
-							Read(*dictation, "sentenceFirst", value.sentenceFirst);
+							if (style == DictationStyle)
+							{
+								Read(*dictation, "dictationSpeed", value.dictationSpeed);
+								Read(*dictation, "repeats", value.repeats);
+								Read(*dictation, "pause", pause);
+								dictation::ParsePause(pause, value.pause);
+								Read(*dictation, "wordPause", value.wordPause);
+								Read(*dictation, "speakPunctuation", value.speakPunctuation);
+								Read(*dictation, "partWords", value.partWords);
+								Read(*dictation, "sentenceFirst", value.sentenceFirst);
+							}
 							try
 							{
 								dictation::Validate(value);
@@ -214,6 +223,7 @@ namespace LanguageTrainer
 							{ "autoPlayPrompt", settings.learning.autoPlayPrompt },
 							{ "playBackTake", settings.learning.playBackTake },
 							{ "dictation", {
+								{ "style", uint32_t(DictationStyle) },
 								{ "speed", settings.learning.dictation.speed },
 								{ "dictationSpeed", settings.learning.dictation.dictationSpeed },
 								{ "repeats", settings.learning.dictation.repeats },

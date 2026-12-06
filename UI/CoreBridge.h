@@ -323,13 +323,12 @@ namespace LanguageTrainer
 			enum class EPause { Short, Normal, Long };   // the time to write a part down
 
 			double speed = 1.0;            // Listen: 0.5 .. 2
-			double dictationSpeed = 0.8;   // the parts being dictated: 0.5 .. 2
-			unsigned repeats = 2;          // each part is said this many times: 1 .. 5
+			double dictationSpeed = 0.7;   // the parts being dictated: 0.5 .. 2
+			unsigned partWords = 3;        // the words said at a time, at most: 2 .. 12
+			unsigned repeats = 1;          // each part is said this many times: 1 .. 5
 			EPause pause = EPause::Normal;
-
-			// The way a teacher dictates.
-			double wordPause = 1.0;        // seconds of silence after each word: 0 .. 5; 0: none
 			bool speakPunctuation = true;  // "comma", "full stop", "open bracket"
+			double wordPause = 0.0;        // every word by itself, with this silence after it: 0 .. 5; 0: off
 			bool canSpeakPunctuation = false;   // (read only) the language's mark names are known
 		};
 
@@ -357,8 +356,8 @@ namespace LanguageTrainer
 		};
 
 		// The Dictation exercise: the user's text is read aloud - straight through (Listen),
-		// or as a dictation: the parts of each sentence slowly and repeated, with pauses to
-		// write; like a teacher, with a pause after every word and the punctuation said aloud. Reading runs in the background; poll GetStatus() from a timer.
+		// or as a dictation: a few words at a time, slowly, then a long pause to write them,
+		// the punctuation marks said by name. Reading runs in the background; poll GetStatus() from a timer.
 		class IDictation
 		{
 		public:

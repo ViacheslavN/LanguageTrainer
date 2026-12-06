@@ -666,9 +666,9 @@ namespace
 		{
 			IAppContextPtr context = CreateAppContext(rig.Config(temp.path));
 			SLearningSettings learning = context->GetLearningSettings();
-			CHECK(learning.dictation.repeats == 2 && learning.dictation.pause == dictation::EPause::Normal);
+			CHECK(learning.dictation.repeats == 1 && learning.dictation.partWords == 3 && learning.dictation.pause == dictation::EPause::Normal);
 			learning.dictation.repeats = 3;
-			learning.dictation.dictationSpeed = 0.7;
+			learning.dictation.dictationSpeed = 0.6;
 			learning.dictation.pause = dictation::EPause::Long;
 			learning.languages["en-american"].voice = "af_heart";
 			context->SetLearningSettings(learning);
@@ -679,7 +679,7 @@ namespace
 			dictation::IDictationReaderPtr reader = context->CreateDictationReader();
 			const dictation::SReaderConfig config = reader->GetConfig();
 			CHECK(config.language && config.language->id == "en-american" && config.voice == "af_heart");
-			CHECK(config.options.repeats == 3 && config.options.dictationSpeed == 0.7);
+			CHECK(config.options.repeats == 3 && config.options.dictationSpeed == 0.6);
 			CHECK(rig.synthesizers->creates == 0);
 			const size_t played = rig.player->Count();
 			CHECK(reader->Start("Hello there.", dictation::EReadMode::Listen));
@@ -690,7 +690,15 @@ namespace
 		{
 			IAppContextPtr context = CreateAppContext(rig.Config(temp.path));
 			const dictation::SDictationOptions options = context->GetLearningSettings().dictation;
-			CHECK(options.repeats == 3 && options.dictationSpeed == 0.7 && options.pause == dictation::EPause::Long && !options.sentenceFirst);
+			CHECK(options.repeats == 3 && options.dictationSpeed == 0.6 && options.pause == dictation::EPause::Long && !options.sentenceFirst);
+		}
+		{
+			// values saved for the earlier way of dictating (no "style") are not taken; the speed is
+			std::ofstream(temp.path / "settings.json", std::ios::trunc)
+				<< "{ \"learning\": { \"dictation\": { \"speed\": 1.2, \"repeats\": 2, \"wordPause\": 1.0, \"partWords\": 5 } } }";
+			IAppContextPtr context = CreateAppContext(rig.Config(temp.path));
+			const dictation::SDictationOptions options = context->GetLearningSettings().dictation;
+			CHECK(options.speed == 1.2 && options.repeats == 1 && options.wordPause == 0.0 && options.partWords == 3);
 		}
 	}
 

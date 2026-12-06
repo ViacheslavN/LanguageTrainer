@@ -550,8 +550,11 @@ namespace LanguageTrainer
 							slow.speed = float(options.dictationSpeed);
 
 							// the time to write: a share of the part's own length, plus a little
-							const double factor = options.pause == EPause::Short ? 0.6 : options.pause == EPause::Long ? 2.0 : 1.2;
-							const double extra = options.pause == EPause::Short ? 0.6 : options.pause == EPause::Long ? 1.5 : 1.0;
+							// (recorded dictations leave 4 to 7 s after two or three words said in about a second)
+							const double factor = options.pause == EPause::Short ? 2.5 : options.pause == EPause::Long ? 6.0 : 4.0;
+							const double extra = options.pause == EPause::Short ? 0.7 : options.pause == EPause::Long ? 1.5 : 1.0;
+							// after the name of a mark that ends a part, before the next words
+							const double markPause = options.pause == EPause::Short ? 1.2 : options.pause == EPause::Long ? 3.0 : 2.0;
 
 							bool quoteOpen = false;                                       // straight quotes open and close in turn
 							std::map<std::string, audio::SAudioClipPtr> markClips;        // "comma" is synthesized once
@@ -607,12 +610,21 @@ namespace LanguageTrainer
 										for (size_t i = 0; i < pieces.size(); ++i)
 										{
 											item.clip = clips[i];
-											if (i + 1 == pieces.size())
-												item.pauseSeconds = seconds * factor + extra;          // the time to write the part
-											else if (pieces[i + 1].punctuation)
-												item.pauseSeconds = 0.25;                              // a mark follows its word closely
+											const bool last = i + 1 == pieces.size();
+											if (options.wordPause > 0.0)
+											{
+												// word by word: a mark follows its word closely, the time to write comes at the end
+												if (last)
+													item.pauseSeconds = seconds * factor + extra;
+												else
+													item.pauseSeconds = pieces[i + 1].punctuation ? 0.25 : options.wordPause;
+											}
+											else if (!pieces[i].punctuation)
+												item.pauseSeconds = clips[i]->DurationSeconds() * factor + extra;   // the time to write these words
+											else if (!last)
+												item.pauseSeconds = 0.4;          // "open quotes" before its words, or another mark follows
 											else
-												item.pauseSeconds = options.wordPause > 0.0 ? options.wordPause : 0.3;
+												item.pauseSeconds = markPause;    // "comma", "full stop": then the next words
 											item.pauseSeconds *= config.pauseScale;
 											if (!Push(item))
 												return;

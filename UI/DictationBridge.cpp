@@ -75,6 +75,7 @@ namespace LanguageTrainer
 					setup.pause = options.pause == dictation::EPause::Short ? SDictationSetup::EPause::Short
 						: options.pause == dictation::EPause::Long ? SDictationSetup::EPause::Long : SDictationSetup::EPause::Normal;
 					setup.wordPause = options.wordPause;
+					setup.partWords = options.partWords;
 					setup.speakPunctuation = options.speakPunctuation;
 					setup.canSpeakPunctuation = dictation::CanSpeakPunctuation(*m_reader->GetConfig().language);
 					return setup;
@@ -89,6 +90,7 @@ namespace LanguageTrainer
 					config.options.pause = setup.pause == SDictationSetup::EPause::Short ? dictation::EPause::Short
 						: setup.pause == SDictationSetup::EPause::Long ? dictation::EPause::Long : dictation::EPause::Normal;
 					config.options.wordPause = setup.wordPause;
+					config.options.partWords = setup.partWords;
 					config.options.speakPunctuation = setup.speakPunctuation;
 					app::SLearningSettings learning = m_context->GetLearningSettings();
 					learning.dictation = config.options;

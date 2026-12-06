@@ -36,14 +36,20 @@ namespace LanguageTrainer
 			struct SDictationOptions
 			{
 				double speed = 1.0;             // Listen, and a sentence read whole: speech rate, 0.5 .. 2
-				double dictationSpeed = 0.8;    // the parts of a dictation, 0.5 .. 2
-				uint32_t repeats = 2;           // each part is said this many times, 1 .. 5
-				EPause pause = EPause::Normal;
-				uint32_t partWords = 5;         // the longest part, in words, 2 .. 12
-				// The way a teacher dictates: a pause after every word, and the punctuation
-				// marks said aloud ("comma", "full stop", "open bracket").
-				double wordPause = 1.0;         // seconds of silence after each word, 0 .. 5; 0: a part is read in one go
-				bool speakPunctuation = true;   // only in languages whose mark names are known (CanSpeakPunctuation)
+
+				// The defaults follow recorded dictations for learners: a few words at a time,
+				// said once, fluently but slowly; a long pause to write them; then the next
+				// few. A punctuation mark is named after the pause of the words before it.
+				double dictationSpeed = 0.7;    // the parts of a dictation, 0.5 .. 2
+				uint32_t repeats = 1;           // each part is said this many times, 1 .. 5
+				EPause pause = EPause::Normal;  // the time to write a part: about 2 s a word when Normal
+				uint32_t partWords = 3;         // the longest part, in words, 2 .. 12
+				bool speakPunctuation = true;   // "comma", "full stop", "open bracket"; only in languages
+				                                // whose mark names are known (CanSpeakPunctuation)
+
+				// A stricter way: every word by itself with this silence after it.
+				double wordPause = 0.0;         // seconds, 0 .. 5; 0: a part is said in one go
+
 				bool sentenceFirst = false;     // read a sentence whole, at 'speed', before dictating its parts
 			};
 
