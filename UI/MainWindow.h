@@ -14,6 +14,7 @@ namespace LanguageTrainer
 		class IAppBridge;
 		class CListenRepeatView;
 		class CDictationView;
+		class CRetellingView;
 
 		// The application window:
 		//
@@ -26,7 +27,7 @@ namespace LanguageTrainer
 		//   Dictation         |
 		//   Progress          |
 		//
-		// Listen, Repeat and Dictation are built; the other views are placeholders until each exercise is.
+		// Listen, Repeat, Retelling and Dictation are built; the other views are placeholders until each exercise is.
 		class CMainWindow : public QMainWindow
 		{
 			Q_OBJECT
@@ -56,6 +57,7 @@ namespace LanguageTrainer
 			QStackedWidget* m_views = nullptr;
 			CListenRepeatView* m_practice = nullptr;
 			CDictationView* m_dictation = nullptr;
+			CRetellingView* m_retelling = nullptr;
 		};
 	}
 }

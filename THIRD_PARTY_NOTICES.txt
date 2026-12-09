@@ -116,3 +116,33 @@ algorithm of spacy/tokenizer.pyx. https://github.com/explosion/spaCy
     hexgrad/Kokoro-82M; ONNX export onnx-community/Kokoro-82M-v1.0-ONNX
 https://huggingface.co/hexgrad/Kokoro-82M - downloaded by tools/download_kokoro.bat; not part
 of the source tree.
+
+
+13. whisper.cpp and ggml - MIT License
+--------------------------------------
+    Copyright (c) 2023-2026 The ggml authors
+The speech-to-text engine of the Retelling exercise (Core/Stt/WhisperSpeechToText.cpp calls its
+C API). Linked statically when the package is installed (vcpkg: whisper-cpp); not part of the
+source tree. https://github.com/ggml-org/whisper.cpp
+
+
+14. Whisper base.en model - MIT License
+---------------------------------------
+    Copyright (c) 2022 OpenAI; ggml conversion ggerganov/whisper.cpp
+https://huggingface.co/ggerganov/whisper.cpp (ggml-base.en.bin) - downloaded by the program's
+model settings; not part of the source tree.
+
+
+15. llama.cpp - MIT License
+---------------------------
+    Copyright (c) 2023-2026 The ggml authors
+The language-model engine behind the written feedback on a retelling
+(Core/Llm/LlamaLanguageModel.cpp calls its C API). Linked statically when the package is
+installed (vcpkg: llama-cpp); not part of the source tree. https://github.com/ggml-org/llama.cpp
+
+
+16. Qwen3-4B model - Apache License 2.0
+---------------------------------------
+    Copyright Alibaba Cloud; GGUF conversion ggml-org/Qwen3-4B-GGUF
+https://huggingface.co/Qwen/Qwen3-4B (Qwen3-4B-Q4_K_M.gguf) - downloaded by the program's
+model settings; not part of the source tree.

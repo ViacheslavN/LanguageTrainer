@@ -104,6 +104,38 @@ namespace LanguageTrainer
 					catalog.push_back(info);
 				}
 
+				// Whisper base.en in whisper.cpp's ggml format (MIT): speech to text for the Retelling
+				// exercise, English only. Pinned to commit 98aa99a0 of ggerganov/whisper.cpp.
+				{
+					models::SModelInfo info;
+					info.id = "whisper-base-en";
+					info.displayName = "Whisper base speech to text (English)";
+					info.usage = "stt";
+					info.requirement = models::EModelRequirement::Optional;
+					info.files = MakeHuggingFaceFiles("ggerganov/whisper.cpp",
+						"98aa99a0a9db05ae2342309f5096248665f7cba3",
+						{
+							{ "ggml-base.en.bin", 147964211, "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002" },
+						});
+					catalog.push_back(info);
+				}
+
+				// Qwen3 4B, 4-bit (Apache 2.0), in llama.cpp's GGUF format: the language model that
+				// writes feedback on a retelling. Pinned to commit 2f3b082b of ggml-org/Qwen3-4B-GGUF.
+				{
+					models::SModelInfo info;
+					info.id = "qwen3-4b";
+					info.displayName = "Qwen3 4B language model";
+					info.usage = "llm";
+					info.requirement = models::EModelRequirement::Optional;
+					info.files = MakeHuggingFaceFiles("ggml-org/Qwen3-4B-GGUF",
+						"2f3b082b1356a6123f7ed71e65aea340da25d53c",
+						{
+							{ "Qwen3-4B-Q4_K_M.gguf", 2497280640ull, "ab27b9bfa375a178d6cba48f3ad892b94b7739659dcc7aae8058ce0ffed6b328" },
+						});
+					catalog.push_back(info);
+				}
+
 				return catalog;
 			}
 

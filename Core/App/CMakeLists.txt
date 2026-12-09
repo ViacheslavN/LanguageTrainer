@@ -19,7 +19,7 @@ add_library(${LIB_NAME} STATIC
 )
 target_include_directories(${LIB_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../..)
 target_include_directories(${LIB_NAME} PRIVATE ${PROJECT_SOURCE_DIR}/ThirdParty)   # nlohmann/json.hpp
-target_link_libraries(${LIB_NAME} PUBLIC SessionLib DictationLib DownloaderLib ScoringLib TtsLib AsrLib PhoneticsLib AudioLib LlmLib ModelsLib CoreCommonLib CommonLib)
+target_link_libraries(${LIB_NAME} PUBLIC SessionLib DictationLib RetellingLib DownloaderLib ScoringLib TtsLib AsrLib PhoneticsLib AudioLib LlmLib ModelsLib CoreCommonLib CommonLib)
 if(MSVC)
 	target_compile_options(${LIB_NAME} PRIVATE /W4 /utf-8)
 else()

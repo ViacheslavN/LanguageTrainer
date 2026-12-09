@@ -131,6 +131,8 @@ namespace LanguageTrainer
 						m_recognizerFactory = asr::CreateOnnxPhonemeRecognizerFactory();
 #endif
 					m_phonemizerFactory = m_config.phonemizerFactory;   // null: espeak-ng, loaded when first needed
+					m_speechToTextFactory = m_config.speechToTextFactory ? m_config.speechToTextFactory : stt::CreateWhisperFactory();
+					m_languageModelFactory = m_config.languageModelFactory ? m_config.languageModelFactory : llm::CreateLlamaFactory();
 					RefreshStatus();
 				}
 
@@ -221,7 +223,8 @@ namespace LanguageTrainer
 					{
 						std::lock_guard<std::mutex> lock(m_mutex);
 						const bool rootChanged = settings.root != m_settings.models.root;
-						const bool runtimeChanged = settings.provider != m_settings.models.provider || settings.threads != m_settings.models.threads;
+						const bool runtimeChanged = settings.provider != m_settings.models.provider || settings.threads != m_settings.models.threads
+							|| settings.gpu != m_settings.models.gpu;
 						const bool installChanged = settings.python != m_settings.models.python || settings.seedDir != m_settings.models.seedDir;
 						models::IModelStorePtr store;
 						if ((rootChanged || installChanged) && !m_config.modelStore)
@@ -235,6 +238,8 @@ namespace LanguageTrainer
 							// sessions load from the new place with the new options.
 							m_generation += 1;
 							m_recognizer.reset();
+							m_speechToText.reset();
+							m_languageModel.reset();
 							m_synthesizer.reset();
 							m_synthesizerLanguage.clear();
 							m_status.recognizer = SResourceStatus();
@@ -295,6 +300,17 @@ namespace LanguageTrainer
 					const std::string synthesizer = GetSynthesizerModelId(*language);
 					if (!synthesizer.empty())
 						ids.push_back(synthesizer);
+					const std::string speechToText = GetSpeechToTextModelId(*language);
+					if (!speechToText.empty())
+						ids.push_back(speechToText);
+					// the language model only when retellings are judged with it (gigabytes)
+					bool languageModel = false;
+					{
+						std::lock_guard<std::mutex> lock(m_mutex);
+						languageModel = m_settings.learning.retellingCheck == retelling::ERetellingCheck::LanguageModel;
+					}
+					if (languageModel)
+						ids.push_back(LanguageModelId);
 					return ids;
 				}
 
@@ -465,7 +481,150 @@ namespace LanguageTrainer
 					return dictation::CreateDictationReader(std::make_shared<CSharedSynthesizerFactory>(weak_from_this()), m_player, config);
 				}
 
+				retelling::IRetellingSessionPtr CreateRetellingSession() override
+				{
+					BindDevices();
+					if (!m_player->GetPlaybackDevice() && m_ownPlayer)
+						throw CommonLib::CExcBase("No speaker was found. Connect one and choose it in the device settings.");
+
+					retelling::SRetellingConfig config;
+					std::string microphone;
+					{
+						std::lock_guard<std::mutex> lock(m_mutex);
+						config.language = m_language;
+						config.recorder = m_settings.audio.recorder;
+						config.check = m_settings.learning.retellingCheck;
+						microphone = m_settings.audio.microphoneId;
+					}
+					// a retelling has pauses to think and runs longer than a phrase
+					config.recorder.silenceTimeoutMs = (std::max)(config.recorder.silenceTimeoutMs, uint32_t(RetellingSilenceMs));
+					config.recorder.maxLengthMs = (std::max)(config.recorder.maxLengthMs, uint32_t(RetellingMaxMs));
+
+					// The sessions' recorder reports to the session that holds it: the retelling
+					// records with one of its own on the same microphone.
+					audio::IRecorderPtr recorder = m_recorder;
+					if (m_ownRecorder)
+					{
+						audio::IAudioDeviceDescriptorPtr descriptor;
+						if (m_deviceFactory)
+							descriptor = FindDevice(audio::EAudioDirection::Capture, microphone);
+						if (!descriptor)
+							throw CommonLib::CExcBase("No microphone was found. Connect one and choose it in the device settings.");
+						recorder = std::make_shared<audio::CRecorder>();
+						recorder->SetCaptureDevice(m_deviceFactory->CreateCaptureDevice(descriptor));
+					}
+
+					const std::weak_ptr<CAppContext> self = weak_from_this();
+					return retelling::CreateRetellingSession(recorder, m_player,
+						[self](common::IProgressListener* progress) { return Lock(self)->AcquireSpeechToText(progress); },
+						[self]() { return Lock(self)->AcquireLanguageModel(); }, config);
+				}
+
+				std::string GetGpuName() const override
+				{
+					return llm::GetGpuName();
+				}
+
+				std::string GetLanguageModelProblem() const override
+				{
+					models::IModelStorePtr store;
+					{
+						std::lock_guard<std::mutex> lock(m_mutex);
+						store = m_store;
+					}
+					if (!m_languageModelFactory)
+						return "This build of the program has no language-model engine (llama.cpp).";
+					if (!store->IsInstalled(LanguageModelId))
+						return "The language model is not installed.";
+					return std::string();
+				}
+
+				std::string GetSpeechToTextProblem() const override
+				{
+					std::string modelId;
+					models::IModelStorePtr store;
+					{
+						std::lock_guard<std::mutex> lock(m_mutex);
+						modelId = GetSpeechToTextModelId(*m_language);
+						store = m_store;
+					}
+					if (!m_speechToTextFactory)
+						return "This build of the program has no speech-to-text engine (whisper.cpp).";
+					if (modelId.empty())
+						return "There is no speech-to-text model for this language yet.";
+					if (!store->IsInstalled(modelId))
+						return "The speech-to-text model is not installed.";
+					return std::string();
+				}
+
 			private:
+				enum
+				{
+					RetellingSilenceMs = 8000,     // silence that ends a retelling
+					RetellingMaxMs = 300000        // 5 minutes
+				};
+
+				// The shared speech-to-text engine of the current language, loaded now when it is
+				// not yet (seconds). Throws when it cannot be had; the message is for the user.
+				stt::ISpeechToTextPtr AcquireSpeechToText(common::IProgressListener* /*progress*/)
+				{
+					std::lock_guard<std::mutex> loading(m_speechToTextMutex);
+					std::string modelId;
+					models::IModelStorePtr store;
+					stt::SSpeechToTextConfig config;
+					uint64_t generation = 0;
+					{
+						std::lock_guard<std::mutex> lock(m_mutex);
+						modelId = GetSpeechToTextModelId(*m_language);
+						if (m_speechToText && m_speechToTextModel == modelId)
+							return m_speechToText;
+						store = m_store;
+						config.threads = m_settings.models.threads;
+						config.useGpu = m_settings.models.gpu;
+						generation = m_generation;
+					}
+					const std::string problem = GetSpeechToTextProblem();
+					if (!problem.empty())
+						throw CommonLib::CExcBase(problem);
+					config.modelFile = (std::filesystem::u8path(store->GetPath(modelId)) / GetSpeechToTextModelFile(modelId)).u8string();
+					const stt::ISpeechToTextPtr engine = m_speechToTextFactory->Create(config);
+					std::lock_guard<std::mutex> lock(m_mutex);
+					if (generation == m_generation)   // else the models folder changed meanwhile: not kept
+					{
+						m_speechToText = engine;
+						m_speechToTextModel = modelId;
+					}
+					return engine;
+				}
+
+				// The shared language model, loaded now when it is not yet (seconds, gigabytes of
+				// memory). Throws when it cannot be had; the message is for the user.
+				llm::ILanguageModelPtr AcquireLanguageModel()
+				{
+					std::lock_guard<std::mutex> loading(m_languageModelMutex);
+					models::IModelStorePtr store;
+					llm::SLanguageModelConfig config;
+					uint64_t generation = 0;
+					{
+						std::lock_guard<std::mutex> lock(m_mutex);
+						if (m_languageModel)
+							return m_languageModel;
+						store = m_store;
+						config.threads = m_settings.models.threads;
+						config.useGpu = m_settings.models.gpu;
+						generation = m_generation;
+					}
+					const std::string problem = GetLanguageModelProblem();
+					if (!problem.empty())
+						throw CommonLib::CExcBase(problem);
+					config.modelFile = (std::filesystem::u8path(store->GetPath(LanguageModelId)) / LanguageModelFile).u8string();
+					const llm::ILanguageModelPtr model = m_languageModelFactory->Create(config);
+					std::lock_guard<std::mutex> lock(m_mutex);
+					if (generation == m_generation)   // else the models folder changed meanwhile: not kept
+						m_languageModel = model;
+					return model;
+				}
+
 				// ---- the factories a session gets --------------------------------------------
 
 				// A synthesizer takes one call at a time, and the exercises share one: the
@@ -941,6 +1100,13 @@ namespace LanguageTrainer
 				asr::IPhonemeRecognizerFactoryPtr m_recognizerFactory;
 				mutable std::mutex m_phonemizerMutex;                  // guards m_phonemizerFactory
 				mutable phonetics::IPhonemizerFactoryPtr m_phonemizerFactory;
+				stt::ISpeechToTextFactoryPtr m_speechToTextFactory;   // null: the build has no engine
+				std::mutex m_speechToTextMutex;                // one load at a time
+				stt::ISpeechToTextPtr m_speechToText;          // guarded by m_mutex, as the other loaded models
+				std::string m_speechToTextModel;
+				llm::ILanguageModelFactoryPtr m_languageModelFactory;   // null: the build has no engine
+				std::mutex m_languageModelMutex;               // one load at a time
+				llm::ILanguageModelPtr m_languageModel;        // guarded by m_mutex
 
 				mutable std::mutex m_mutex;                    // guards everything below
 				std::vector<IAppContextListener*> m_listeners;

@@ -15,6 +15,8 @@
 #include "Core/Audio/Recorder.h"
 #include "Core/Common/Language.h"
 #include "Core/Dictation/DictationReader.h"
+#include "Core/Llm/LlamaLanguageModel.h"
+#include "Core/Retelling/RetellingSession.h"
 #include "Core/Models/ModelStore.h"
 #include "Core/Phonetics/Phonemizer.h"
 #include "Core/Session/TrainingSession.h"
@@ -61,11 +63,16 @@ namespace LanguageTrainer
 				bool autoPlayPrompt = true;          // speak each new phrase
 				bool playBackTake = true;            // play a take back before scoring it
 				dictation::SDictationOptions dictation;   // how texts are read and dictated
+				// How a retelling is judged: by key words, or also by the language model.
+				retelling::ERetellingCheck retellingCheck = retelling::ERetellingCheck::KeyWords;
 			};
 
 			struct SModelSettings
 			{
 				std::string root;                    // where models are installed; empty: SAppPaths::modelsDir
+				// The language model and speech to text on the graphics card (the other models
+				// stay on the CPU). Used when the engines can (IAppContext::GetGpuName()).
+				bool gpu = false;
 				asr::EExecutionProvider provider = asr::EExecutionProvider::Cpu;
 				uint32_t threads = 0;                // 0: the runtime's default
 
@@ -236,6 +243,25 @@ namespace LanguageTrainer
 				// starts, if it is not yet). It plays on the same speaker as the sessions: stop
 				// one before the other speaks.
 				virtual dictation::IDictationReaderPtr CreateDictationReader() = 0;
+
+				// The Retelling exercise for the current language: a recorder of its own on the
+				// settings' microphone (the sessions keep theirs), the shared player, and the
+				// shared speech-to-text engine, loaded when the first retelling is judged.
+				// Throws CommonLib::CExcBase when there is no microphone or no speaker.
+				virtual retelling::IRetellingSessionPtr CreateRetellingSession() = 0;
+
+				// Why retellings cannot be turned into text now, in words for the user (the model
+				// is not installed, the build has no engine, no model for the language); empty
+				// when they can.
+				virtual std::string GetSpeechToTextProblem() const = 0;
+
+				// The same for the language model that writes feedback (it is loaded when the
+				// first feedback is asked for, and shared).
+				virtual std::string GetLanguageModelProblem() const = 0;
+
+				// The graphics card the language model and speech to text can run on (see
+				// SModelSettings::gpu); empty when this build or this computer has none for them.
+				virtual std::string GetGpuName() const = 0;
 			};
 
 			typedef std::shared_ptr<IAppContext> IAppContextPtr;
@@ -257,6 +283,8 @@ namespace LanguageTrainer
 				asr::IPhonemeRecognizerFactoryPtr recognizerFactory;    // null: ONNX Runtime
 				tts::ISpeechSynthesizerFactoryPtr synthesizerFactory;   // null: by SLanguageProfile::ttsBackend
 				phonetics::IPhonemizerFactoryPtr phonemizerFactory;     // null: espeak-ng
+				stt::ISpeechToTextFactoryPtr speechToTextFactory;       // null: whisper.cpp (when it is in the build)
+				llm::ILanguageModelFactoryPtr languageModelFactory;     // null: llama.cpp (when it is in the build)
 			};
 
 			// Loads the settings (a missing or damaged file gives the defaults) and opens the

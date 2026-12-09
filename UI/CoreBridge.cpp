@@ -148,6 +148,8 @@ namespace LanguageTrainer
 					setup.defaultRoot = paths.modelsDir;
 					setup.root = settings.root.empty() ? paths.modelsDir : settings.root;
 					setup.threads = settings.threads;
+					setup.useGpu = settings.gpu;
+					setup.gpuName = m_context->GetGpuName();
 					setup.canConvert = !paths.toolsDir.empty();
 					setup.python = settings.python;
 					setup.seedDir = settings.seedDir;
@@ -161,6 +163,7 @@ namespace LanguageTrainer
 					app::SModelSettings settings = m_context->GetModelSettings();
 					settings.root = setup.root == m_context->GetPaths().modelsDir ? std::string() : setup.root;
 					settings.threads = setup.threads;
+					settings.gpu = setup.useGpu;
 					settings.python = setup.python;
 					settings.seedDir = setup.seedDir;
 					m_context->SetModelSettings(settings);
@@ -210,7 +213,7 @@ namespace LanguageTrainer
 						model.id = row.id;
 						model.name = row.name;
 						model.usedFor = row.usage == "asr" ? "Speech recognition" : row.usage == "tts" ? "Speech (voices)"
-							: row.usage == "translation" ? "Translation" : row.usage == "llm" ? "Phrase generation" : row.usage;
+							: row.usage == "stt" ? "Speech to text (retelling)" : row.usage == "translation" ? "Translation" : row.usage == "llm" ? "Language model (feedback)" : row.usage;
 						for (const std::string& id : m_needed)
 							model.needed = model.needed || id == row.id;
 						model.sizeBytes = row.size;
@@ -288,6 +291,11 @@ namespace LanguageTrainer
 				std::unique_ptr<IDictation> OpenDictation() override
 				{
 					return CreateDictation(m_context);
+				}
+
+				std::unique_ptr<IRetelling> OpenRetelling() override
+				{
+					return CreateRetelling(m_context);
 				}
 
 				std::string DescribeDevices() const override

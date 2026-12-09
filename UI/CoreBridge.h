@@ -89,6 +89,8 @@ namespace LanguageTrainer
 			std::string root;          // the models folder in use
 			std::string defaultRoot;   // the per-user folder used when none is chosen
 			unsigned threads = 0;      // model threads; 0: automatic
+			bool useGpu = false;       // the language model and speech to text on the graphics card
+			std::string gpuName;       // (read only) the card they can use; empty: none in this build or computer
 
 			// Only for a model that has to be converted from its original files:
 			bool canConvert = false;   // this installation has the conversion scripts
@@ -382,6 +384,116 @@ namespace LanguageTrainer
 			virtual SDictationStatus GetStatus() = 0;
 		};
 
+		// ---- Retelling --------------------------------------------------------------------
+
+		// How a retelling is judged.
+		enum class ERetellingCheck
+		{
+			KeyWords,        // which key words of the text were said: fast, needs no extra model
+			LanguageModel    // the key words, and written feedback from a local language model
+		};
+
+		// One sentence of the text, and how much of it the retelling has.
+		struct SRetellingSentence
+		{
+			enum class EState { Covered, Partly, Missed };
+
+			std::string text;
+			EState state = EState::Missed;
+			unsigned percent = 0;                   // of its key words that were said
+			std::vector<std::string> missedWords;   // its key words that were not
+		};
+
+		struct SRetellingResult
+		{
+			enum class EOrder { Unknown, InOrder, Mixed };
+
+			uint64_t id = 0;               // 0: there is none
+			unsigned score = 0;            // 0..100: the share of the text's key words that were said
+			std::string verdict;           // "Good"
+			ETone tone = ETone::Neutral;
+			std::string transcript;        // what was heard
+			std::vector<SRetellingSentence> sentences;
+			unsigned covered = 0;          // sentences
+			unsigned partly = 0;
+			unsigned missed = 0;
+			double seconds = 0.0;          // the length of the recording
+			unsigned wordsSpoken = 0;
+			unsigned wordsPerMinute = 0;
+			unsigned ownWordsPercent = 0;  // of the retelling's key words that are not from the text
+			EOrder order = EOrder::Unknown;
+
+			// The language model's feedback (check LanguageModel). It understands other words
+			// for the same thing and notices changed facts, but it is a model's opinion.
+			bool feedbackAsked = false;
+			std::string feedbackProblem;            // asked, and there is none: why
+			int feedbackScore = -1;                 // 0..100: content told correctly; -1: not given
+			std::string feedbackSummary;
+			std::vector<std::string> feedbackMissing;    // important points left out
+			std::vector<std::string> feedbackWrong;      // facts told differently
+			std::vector<std::string> feedbackLanguage;   // grammar and word choice
+		};
+
+		struct SRetellingStatus
+		{
+			enum class EState
+			{
+				Idle,
+				ReadingText,      // the text is read aloud
+				Recording,
+				Judging,          // the recording is turned into text and compared (stage, progress)
+				PlayingTake
+			};
+
+			EState state = EState::Idle;
+			float level = 0.0f;                // microphone, 0..1, while recording
+			double recordingSeconds = 0.0;
+			bool speechHeard = false;
+			std::string stage;                 // while Judging
+			double progress = 0.0;             // 0..1; 0 when unknown
+			double stageSeconds = 0.0;         // how long the stage has been running
+			unsigned step = 0;                 // while Judging: 1 the speech into text, 2 the feedback
+			unsigned steps = 0;                // 1, or 2 when the language model is asked too
+
+			std::string message;               // the last notice or error
+			bool messageIsError = false;
+			uint64_t messageId = 0;            // changes with each message
+
+			bool canListen = false;
+			bool canRecord = false;
+			bool canStop = false;
+			bool canPlayTake = false;
+
+			uint64_t resultId = 0;             // GetResult() changed when this did; 0: no result yet
+			std::vector<std::string> notices;  // what is missing, for the user
+		};
+
+		// The Retelling exercise: the user reads (or hears) a text, then tells it in their own
+		// words. The recording is turned into text and compared with the original: which
+		// sentences and key words were told. Commands return at once (false: not possible
+		// now); poll GetStatus() from a timer. It holds a microphone while it is open.
+		class IRetelling
+		{
+		public:
+			virtual ~IRetelling() = default;
+
+			// The text to retell; kept between runs.
+			virtual std::string GetText() const = 0;
+			virtual void SetText(const std::string& text) = 0;
+
+			// How the next retelling is judged; saved.
+			virtual ERetellingCheck GetCheck() const = 0;
+			virtual void SetCheck(ERetellingCheck check) = 0;
+
+			virtual bool Listen() = 0;      // the text read aloud, in the language's voice
+			virtual bool Record() = 0;
+			virtual bool Stop() = 0;        // the reading, the recording (it is judged), the judging or the playback
+			virtual bool PlayTake() = 0;    // the last recording
+
+			virtual SRetellingStatus GetStatus() = 0;
+			virtual SRetellingResult GetResult() = 0;   // of the last judged retelling (id 0: none)
+		};
+
 		// The application's Core: one per process, created in main().
 		class IAppBridge
 		{
@@ -408,6 +520,10 @@ namespace LanguageTrainer
 			// The Dictation exercise for the language being learned.
 			// Throws std::exception with a message for the user (no speaker).
 			virtual std::unique_ptr<IDictation> OpenDictation() = 0;
+
+			// The Retelling exercise for the language being learned.
+			// Throws std::exception with a message for the user (no microphone, no speaker).
+			virtual std::unique_ptr<IRetelling> OpenRetelling() = 0;
 
 			// "Microphone: X   Speaker: Y" - the devices in use, for the status bar.
 			virtual std::string DescribeDevices() const = 0;

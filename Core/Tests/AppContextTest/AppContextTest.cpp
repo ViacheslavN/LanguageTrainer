@@ -335,8 +335,62 @@ namespace
 		}
 	};
 
+	class CFakeSpeechToText final : public stt::ISpeechToText
+	{
+	public:
+		std::string GetBackendName() const override { return "fake"; }
+		stt::STranscript Transcribe(const std::vector<float>&, const std::string& languageCode, common::IProgressListener*,
+			const common::ICancelToken*) override
+		{
+			stt::STranscript transcript;
+			transcript.text = "the cat sat on the mat (" + languageCode + ")";
+			return transcript;
+		}
+	};
+
+	class CFakeSpeechToTextFactory final : public stt::ISpeechToTextFactory
+	{
+	public:
+		stt::ISpeechToTextPtr Create(const stt::SSpeechToTextConfig& config) override
+		{
+			++creates;
+			lastConfig = config;
+			return std::make_shared<CFakeSpeechToText>();
+		}
+
+		std::atomic<int> creates{ 0 };
+		stt::SSpeechToTextConfig lastConfig;
+	};
+
+	class CFakeLanguageModel final : public llm::ILanguageModel
+	{
+	public:
+		std::string GetName() const override { return "fake"; }
+		bool IsReady() override { return true; }
+		std::string Complete(const std::vector<llm::SChatMessage>&, const llm::SGenerationParams&, const common::ICancelToken*) override
+		{
+			return "SCORE: 90\nSUMMARY: Well told.\nMISSING:\nnone\nWRONG:\nnone\nLANGUAGE:\nnone";
+		}
+	};
+
+	class CFakeLanguageModelFactory final : public llm::ILanguageModelFactory
+	{
+	public:
+		llm::ILanguageModelPtr Create(const llm::SLanguageModelConfig& config) override
+		{
+			++creates;
+			lastConfig = config;
+			return std::make_shared<CFakeLanguageModel>();
+		}
+
+		std::atomic<int> creates{ 0 };
+		llm::SLanguageModelConfig lastConfig;
+	};
+
 	struct SRig
 	{
+		std::shared_ptr<CFakeLanguageModelFactory> languageModels = std::make_shared<CFakeLanguageModelFactory>();
+		std::shared_ptr<CFakeSpeechToTextFactory> speechToText = std::make_shared<CFakeSpeechToTextFactory>();
 		std::shared_ptr<CFakePlayer> player = std::make_shared<CFakePlayer>();
 		std::shared_ptr<CFakeRecorder> recorder = std::make_shared<CFakeRecorder>();
 		std::shared_ptr<CFakeModelStore> store = std::make_shared<CFakeModelStore>();
@@ -355,6 +409,8 @@ namespace
 			config.recognizerFactory = recognizers;
 			config.synthesizerFactory = synthesizers;
 			config.phonemizerFactory = phonemizers;
+			config.speechToTextFactory = speechToText;
+			config.languageModelFactory = languageModels;
 			return config;
 		}
 
@@ -417,7 +473,7 @@ namespace
 		CHECK(context->GetModelStore() == rig.store);
 
 		const std::vector<std::string> needed = context->GetModelsFor("en-british");
-		CHECK(needed.size() == 2 && needed[0] == "wav2vec2-phoneme" && needed[1] == "kokoro-en");
+		CHECK(needed.size() == 3 && needed[0] == "wav2vec2-phoneme" && needed[1] == "kokoro-en" && needed[2] == "whisper-base-en");
 		CHECK(context->GetModelsFor("xx").empty());
 	}
 
@@ -702,6 +758,93 @@ namespace
 		}
 	}
 
+	void TestRetelling()
+	{
+		STempDir temp;
+		SRig rig;
+		rig.InstallAll();
+		IAppContextPtr context = CreateAppContext(rig.Config(temp.path));
+
+		// the model is not installed: the session opens, a retelling says why it is not judged
+		CHECK(context->GetSpeechToTextProblem().find("not installed") != std::string::npos);
+		retelling::IRetellingSessionPtr session = context->CreateRetellingSession();
+		session->SetSourceText("The cat sat on the mat.");
+		CHECK(session->StartRecording());
+		CHECK(rig.recorder->lastParams.silenceTimeoutMs >= 8000 && rig.recorder->lastParams.maxLengthMs >= 300000);
+		CHECK(session->Stop());
+		CHECK(WaitFor([&]() { return session->GetStatus().messageId == 1; }));
+		CHECK(session->GetStatus().messageIsError && session->GetStatus().message.find("not installed") != std::string::npos);
+		CHECK(rig.speechToText->creates == 0);
+
+		// installed: loaded once from the model's file, with the settings' threads, and shared
+		rig.store->Install({ "whisper-base-en" }, nullptr, nullptr);
+		CHECK(context->GetSpeechToTextProblem().empty());
+		SModelSettings models = context->GetModelSettings();
+		models.threads = 3;
+		context->SetModelSettings(models);
+		for (int i = 0; i < 2; ++i)
+		{
+			CHECK(session->StartRecording() && session->Stop());
+			CHECK(WaitFor([&]() { return session->GetStatus().attempt && session->GetStatus().attempt->id == uint64_t(i + 1); }));
+		}
+		const retelling::SRetellingAttemptPtr attempt = session->GetStatus().attempt;
+		CHECK(attempt->transcript == "the cat sat on the mat (en)" && attempt->result.score == 100.0);
+		CHECK(rig.speechToText->creates == 1 && rig.speechToText->lastConfig.threads == 3);
+		CHECK(fs::u8path(rig.speechToText->lastConfig.modelFile) == fs::u8path("fake-root/whisper-base-en") / "ggml-base.en.bin");
+
+		// other model options: loaded again for the next retelling
+		models.threads = 2;
+		context->SetModelSettings(models);
+		CHECK(session->StartRecording() && session->Stop());
+		CHECK(WaitFor([&]() { return session->GetStatus().attempt && session->GetStatus().attempt->id == 3; }));
+		CHECK(rig.speechToText->creates == 2 && rig.speechToText->lastConfig.threads == 2);
+		// judged with the language model: a setting, kept; the model is needed only then
+		CHECK(session->GetCheck() == retelling::ERetellingCheck::KeyWords && session->GetStatus().attempt->feedback.IsEmpty());
+		CHECK(context->GetModelsFor("en-american").size() == 3);
+		session.reset();
+		SLearningSettings learning = context->GetLearningSettings();
+		learning.retellingCheck = retelling::ERetellingCheck::LanguageModel;
+		context->SetLearningSettings(learning);
+		const std::vector<std::string> needed = context->GetModelsFor("en-american");
+		CHECK(needed.size() == 4 && needed[3] == "qwen3-4b");
+		CHECK(context->GetLanguageModelProblem().find("not installed") != std::string::npos);
+		session = context->CreateRetellingSession();
+		session->SetSourceText("The cat sat on the mat.");
+		CHECK(session->GetCheck() == retelling::ERetellingCheck::LanguageModel);
+		CHECK(session->StartRecording() && session->Stop());
+		CHECK(WaitFor([&]() { return session->GetStatus().attempt != nullptr; }));
+		CHECK(session->GetStatus().attempt->feedbackProblem.find("not installed") != std::string::npos && rig.languageModels->creates == 0);
+		rig.store->Install({ "qwen3-4b" }, nullptr, nullptr);
+		CHECK(context->GetLanguageModelProblem().empty());
+		for (int i = 0; i < 2; ++i)
+		{
+			CHECK(session->StartRecording() && session->Stop());
+			CHECK(WaitFor([&]() { return session->GetStatus().attempt && session->GetStatus().attempt->id == uint64_t(i + 2); }));
+		}
+		CHECK(session->GetStatus().attempt->feedback.score == 90 && session->GetStatus().attempt->feedback.summary == "Well told.");
+		CHECK(rig.languageModels->creates == 1 && rig.languageModels->lastConfig.threads == 2 && !rig.languageModels->lastConfig.useGpu);
+
+		// on the graphics card: a setting, kept; both engines are loaded again with it
+		models = context->GetModelSettings();
+		CHECK(!models.gpu);
+		models.gpu = true;
+		context->SetModelSettings(models);
+		CHECK(session->StartRecording() && session->Stop());
+		CHECK(WaitFor([&]() { return session->GetStatus().attempt && session->GetStatus().attempt->id == 4; }));
+		CHECK(rig.languageModels->creates == 2 && rig.languageModels->lastConfig.useGpu && rig.speechToText->lastConfig.useGpu);
+		CHECK(CreateAppContext(rig.Config(temp.path))->GetModelSettings().gpu);
+		context->GetGpuName();   // whatever this computer has: it must not fail
+		CHECK(fs::u8path(rig.languageModels->lastConfig.modelFile) == fs::u8path("fake-root/qwen3-4b") / "Qwen3-4B-Q4_K_M.gguf");
+		session.reset();
+		CHECK(CreateAppContext(rig.Config(temp.path))->GetLearningSettings().retellingCheck == retelling::ERetellingCheck::LanguageModel);
+
+		// a build without the engine
+		SAppContextConfig config = rig.Config(temp.path);
+		config.speechToTextFactory = nullptr;
+		if (!stt::CreateWhisperFactory())
+			CHECK(CreateAppContext(config)->GetSpeechToTextProblem().find("whisper.cpp") != std::string::npos);
+	}
+
 	void TestInstaller()
 	{
 		auto store = std::make_shared<CFakeModelStore>();
@@ -807,6 +950,7 @@ int main()
 	TestLoading();
 	TestSession();
 	TestDictation();
+	TestRetelling();
 	TestInstaller();
 	TestRealStore();
 	std::printf("%s (%d failures)\n", g_failures == 0 ? "ALL OK" : "FAILURES", g_failures);

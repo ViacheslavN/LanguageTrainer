@@ -133,6 +133,10 @@ namespace LanguageTrainer
 						Read(*learning, "language", settings.learning.languageId);
 						Read(*learning, "autoPlayPrompt", settings.learning.autoPlayPrompt);
 						Read(*learning, "playBackTake", settings.learning.playBackTake);
+						std::string retellingCheck;
+						Read(*learning, "retellingCheck", retellingCheck);
+						if (retellingCheck == "model")
+							settings.learning.retellingCheck = retelling::ERetellingCheck::LanguageModel;
 						if (const json* dictation = Section(*learning, "dictation"))
 						{
 							dictation::SDictationOptions value;
@@ -186,6 +190,7 @@ namespace LanguageTrainer
 						Read(*models, "provider", provider);
 						value.provider = ProviderOf(provider);
 						Read(*models, "threads", value.threads);
+						Read(*models, "gpu", value.gpu);
 						Read(*models, "python", value.python);
 						Read(*models, "seedDir", value.seedDir);
 						settings.models = ValidOrDefault(value);
@@ -222,6 +227,7 @@ namespace LanguageTrainer
 							{ "language", settings.learning.languageId },
 							{ "autoPlayPrompt", settings.learning.autoPlayPrompt },
 							{ "playBackTake", settings.learning.playBackTake },
+							{ "retellingCheck", settings.learning.retellingCheck == retelling::ERetellingCheck::LanguageModel ? "model" : "keywords" },
 							{ "dictation", {
 								{ "style", uint32_t(DictationStyle) },
 								{ "speed", settings.learning.dictation.speed },
@@ -239,6 +245,7 @@ namespace LanguageTrainer
 							{ "root", settings.models.root },
 							{ "provider", ProviderName(settings.models.provider) },
 							{ "threads", settings.models.threads },
+							{ "gpu", settings.models.gpu },
 							{ "python", settings.models.python },
 							{ "seedDir", settings.models.seedDir },
 						} },

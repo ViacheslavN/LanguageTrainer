@@ -55,6 +55,20 @@ namespace LanguageTrainer
 				return std::make_shared<CBuiltinLanguageRegistry>();
 			}
 
+			std::string GetSpeechToTextModelId(const common::SLanguageProfile& language)
+			{
+				if (language.languageCode == "en")
+					return "whisper-base-en";
+				return std::string();
+			}
+
+			std::string GetSpeechToTextModelFile(const std::string& modelId)
+			{
+				if (modelId == "whisper-base-en")
+					return "ggml-base.en.bin";
+				return std::string();
+			}
+
 			std::string GetSynthesizerModelId(const common::SLanguageProfile& language)
 			{
 				if (language.ttsBackend == "kokoro" && language.languageCode == "en")

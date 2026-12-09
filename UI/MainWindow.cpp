@@ -5,6 +5,7 @@
 #include "DictationView.h"
 #include "ListenRepeatView.h"
 #include "ModelSettingsDialog.h"
+#include "RetellingView.h"
 
 #include <QComboBox>
 #include <QFont>
@@ -37,7 +38,10 @@ namespace LanguageTrainer
 			connect(m_practice, &CListenRepeatView::modelSettingsRequested, this, &CMainWindow::OnModelSettings);
 			m_navigation->addItem(tr("Listen, Repeat"));
 			m_views->addWidget(m_practice);
-			AddView(tr("Retelling"), tr("Read or hear a text, then retell it in your own words."));
+			m_retelling = new CRetellingView(m_core);
+			connect(m_retelling, &CRetellingView::modelSettingsRequested, this, &CMainWindow::OnModelSettings);
+			m_navigation->addItem(tr("Retelling"));
+			m_views->addWidget(m_retelling);
 			AddView(tr("Grammar"), tr("Spoken grammar exercises."));
 			AddView(tr("Error correction"), tr("Say the corrected version of a sentence with a mistake."));
 			m_dictation = new CDictationView(m_core);
@@ -143,12 +147,14 @@ namespace LanguageTrainer
 		void CMainWindow::CloseExercises()
 		{
 			m_practice->Close();
+			m_retelling->Close();
 			m_dictation->Close();
 		}
 
 		void CMainWindow::OpenExercises()
 		{
 			m_practice->Open();
+			m_retelling->Open();
 			m_dictation->Open();
 		}
 
@@ -156,6 +162,7 @@ namespace LanguageTrainer
 		void CMainWindow::OnViewChanged(int index)
 		{
 			m_practice->StopActivity();
+			m_retelling->StopActivity();
 			m_dictation->StopReading();
 			m_views->setCurrentIndex(index);
 		}

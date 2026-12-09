@@ -17,6 +17,8 @@ cmake_minimum_required(VERSION 3.17)
 #   Downloader   HTTP download, conversion, local model store  DownloaderLib
 #   Session      the practice loop                             SessionLib
 #   Dictation    reading a text aloud, dictation mode          DictationLib
+#   Stt          speech -> text (whisper.cpp)                  SttLib
+#   Retelling    retelling a text, judged by content           RetellingLib
 #   App          settings, shared devices and models, sessions  AppLib
 
 # Test apps (WasapiSmokeTest, RecorderApp). On by default; -DLANGUAGETRAINER_BUILD_TESTS=OFF to skip.
@@ -36,6 +38,8 @@ add_subdirectory(Models)
 add_subdirectory(Downloader)
 add_subdirectory(Session)
 add_subdirectory(Dictation)
+add_subdirectory(Stt)
+add_subdirectory(Retelling)
 add_subdirectory(App)
 
 add_library(CoreLib INTERFACE)

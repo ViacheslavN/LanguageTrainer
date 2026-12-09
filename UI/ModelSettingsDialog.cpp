@@ -1,5 +1,6 @@
 #include "ModelSettingsDialog.h"
 
+#include <QCheckBox>
 #include <QDialogButtonBox>
 #include <QDir>
 #include <QFileDialog>
@@ -34,7 +35,7 @@ namespace LanguageTrainer
 			, m_settings(std::move(settings))
 		{
 			setWindowTitle(tr("Model settings"));
-			resize(760, 620);
+			resize(760, 700);
 
 			// -- the folder --
 			m_root = new QLineEdit;
@@ -67,7 +68,8 @@ namespace LanguageTrainer
 
 			// -- installing --
 			m_installSelected = new QPushButton(tr("Install selected"));
-			m_installMissing = new QPushButton(tr("Install all missing"));
+			m_installMissing = new QPushButton(tr("Install all needed"));
+			m_installMissing->setToolTip(tr("Installs the models marked \"needed\" that are not installed yet. The others are optional: select one to install it."));
 			m_stop = new QPushButton(tr("Stop"));
 			m_refresh = new QPushButton(tr("Refresh"));
 			QHBoxLayout* installRow = new QHBoxLayout;
@@ -95,6 +97,16 @@ namespace LanguageTrainer
 			m_threads->setRange(0, 256);
 			m_threads->setSpecialValueText(tr("Automatic"));
 			advanced->addRow(tr("Model threads"), m_threads);
+			m_gpu = new QCheckBox(tr("Run the language model and speech to text on it"));
+			m_gpu->setToolTip(tr("Much faster than the processor when the card has enough memory (about 4 GB for the language model). "
+				"The pronunciation and voice models stay on the processor."));
+			m_gpuName = new QLabel;
+			m_gpuName->setWordWrap(true);
+			m_gpuName->setMinimumWidth(120);
+			QVBoxLayout* gpuColumn = new QVBoxLayout;
+			gpuColumn->addWidget(m_gpu);
+			gpuColumn->addWidget(m_gpuName);
+			advanced->addRow(tr("Graphics card"), gpuColumn);
 			m_python = new QLineEdit;
 			m_python->setPlaceholderText(tr("Found automatically: tools/.venv-export, else python from PATH"));
 			m_browsePython = new QPushButton(tr("Browse..."));
@@ -128,6 +140,7 @@ namespace LanguageTrainer
 			connect(m_python, &QLineEdit::editingFinished, this, &CModelSettingsDialog::OnSetupEdited);
 			connect(m_seed, &QLineEdit::editingFinished, this, &CModelSettingsDialog::OnSetupEdited);
 			connect(m_threads, &QSpinBox::editingFinished, this, &CModelSettingsDialog::OnSetupEdited);
+			connect(m_gpu, &QCheckBox::clicked, this, &CModelSettingsDialog::OnSetupEdited);
 			connect(m_browseRoot, &QPushButton::clicked, this, &CModelSettingsDialog::OnBrowseRoot);
 			connect(m_defaultRoot, &QPushButton::clicked, this, &CModelSettingsDialog::OnDefaultRoot);
 			connect(m_browsePython, &QPushButton::clicked, this, &CModelSettingsDialog::OnBrowsePython);
@@ -164,6 +177,10 @@ namespace LanguageTrainer
 			m_showing = true;
 			m_root->setText(QDir::toNativeSeparators(QString::fromStdString(m_setup.root)));
 			m_threads->setValue(int(m_setup.threads));
+			m_gpu->setChecked(m_setup.useGpu);
+			m_gpuName->setText(m_setup.gpuName.empty()
+				? tr("No graphics card can be used: this build has no GPU support (ggml with Vulkan), or the computer has no suitable card.")
+				: QString::fromStdString(m_setup.gpuName));
 			m_python->setText(QDir::toNativeSeparators(QString::fromStdString(m_setup.python)));
 			m_seed->setText(QDir::toNativeSeparators(QString::fromStdString(m_setup.seedDir)));
 			m_showing = false;
@@ -179,10 +196,12 @@ namespace LanguageTrainer
 			if (setup.root.empty())
 				setup.root = m_setup.defaultRoot;
 			setup.threads = unsigned(m_threads->value());
+			setup.useGpu = m_gpu->isChecked();
 			setup.python = QDir::fromNativeSeparators(m_python->text().trimmed()).toStdString();
 			setup.seedDir = QDir::fromNativeSeparators(m_seed->text().trimmed()).toStdString();
 			const bool same = QDir::fromNativeSeparators(QString::fromStdString(m_setup.root)).toStdString() == setup.root
 				&& setup.threads == m_setup.threads
+				&& setup.useGpu == m_setup.useGpu
 				&& QDir::fromNativeSeparators(QString::fromStdString(m_setup.python)).toStdString() == setup.python
 				&& QDir::fromNativeSeparators(QString::fromStdString(m_setup.seedDir)).toStdString() == setup.seedDir;
 			if (same)
@@ -365,7 +384,7 @@ namespace LanguageTrainer
 			std::vector<std::string> ids;
 			for (const SModelChoice& model : m_models)
 			{
-				if (!model.installed && model.install != SModelChoice::EInstall::Unavailable)
+				if (model.needed && !model.installed && model.install != SModelChoice::EInstall::Unavailable)
 					ids.push_back(model.id);
 			}
 			if (!ids.empty())
@@ -469,7 +488,7 @@ namespace LanguageTrainer
 			}
 			bool anyMissing = false;
 			for (const SModelChoice& model : m_models)
-				anyMissing = anyMissing || (!model.installed && model.install != SModelChoice::EInstall::Unavailable);
+				anyMissing = anyMissing || (model.needed && !model.installed && model.install != SModelChoice::EInstall::Unavailable);
 			m_installSelected->setEnabled(idle && selectedMissing);
 			m_installMissing->setEnabled(idle && anyMissing);
 			m_stop->setEnabled(status.state == EState::Installing);
@@ -477,6 +496,7 @@ namespace LanguageTrainer
 			for (QWidget* widget : { static_cast<QWidget*>(m_root), static_cast<QWidget*>(m_browseRoot), static_cast<QWidget*>(m_defaultRoot),
 				static_cast<QWidget*>(m_threads) })
 				widget->setEnabled(idle);
+			m_gpu->setEnabled(idle && (!m_setup.gpuName.empty() || m_setup.useGpu));   // it can always be switched off
 			for (QWidget* widget : { static_cast<QWidget*>(m_python), static_cast<QWidget*>(m_browsePython), static_cast<QWidget*>(m_seed),
 				static_cast<QWidget*>(m_browseSeed) })
 				widget->setEnabled(idle && m_setup.canConvert);

@@ -28,6 +28,7 @@ add_library(UiCoreLib STATIC
 		PracticeBridge.h
 		PracticeBridge.cpp
 		DictationBridge.cpp
+		RetellingBridge.cpp
 )
 target_include_directories(UiCoreLib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(UiCoreLib PRIVATE AppLib)
@@ -57,6 +58,8 @@ qt_add_executable(${BIN_NAME} WIN32
 		ListenRepeatView.cpp
 		DictationView.h
 		DictationView.cpp
+		RetellingView.h
+		RetellingView.cpp
 )
 set_target_properties(${BIN_NAME} PROPERTIES OUTPUT_NAME LanguageTrainer)
 target_link_libraries(${BIN_NAME} PRIVATE Qt6::Widgets UiCoreLib)

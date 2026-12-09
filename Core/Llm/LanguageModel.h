@@ -3,6 +3,7 @@
 #include "Core/Common/Cancel.h"
 
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <string>
 #include <vector>
@@ -32,6 +33,10 @@ namespace LanguageTrainer
 				float topP = 0.9f;
 				uint32_t maxTokens = 64;
 				bool disableThinking = true; // thinking models otherwise spend the budget on reasoning
+				// Called from Complete() as it works: tokens processed (the prompt, then the
+				// answer) of the most there can be (the prompt + maxTokens). An answer usually
+				// ends before its limit, so 'done' stops short of 'total'.
+				std::function<void(uint32_t done, uint32_t total)> progress;
 			};
 
 			// One chat completion against a local model (llama.cpp in-process, or an
