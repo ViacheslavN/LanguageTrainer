@@ -10,6 +10,7 @@
 #include <QProgressBar>
 #include <QPushButton>
 #include <QShortcut>
+#include <QTextBrowser>
 #include <QTimer>
 #include <QToolTip>
 #include <QCursor>
@@ -51,8 +52,8 @@ namespace LanguageTrainer
 			m_text = new QPlainTextEdit;
 			m_text->setPlaceholderText(tr("Paste the text you want to practise here. It is read to you sentence by sentence."));
 			m_text->setTabChangesFocus(true);
-			m_text->setMinimumHeight(fontMetrics().lineSpacing() * 4);
-			m_text->setMaximumHeight(fontMetrics().lineSpacing() * 9);
+			m_text->setMinimumHeight(fontMetrics().lineSpacing() * 3);
+			m_text->setMaximumHeight(fontMetrics().lineSpacing() * 5);   // the room goes to the result
 
 			// -- the voice --
 			m_voice = new QComboBox;
@@ -68,6 +69,11 @@ namespace LanguageTrainer
 			voiceRow->addWidget(new QLabel(tr("Speed")));
 			voiceRow->addWidget(m_speed);
 			voiceRow->addStretch(1);
+			// What is happening ("Recording 2.1 s") is shown here, at the right of this row: a line
+			// of its own would either stand empty or push the result down each time it appears.
+			m_activity = new QLabel;
+			m_activity->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+			voiceRow->addWidget(m_activity);
 
 			// -- the phrase --
 			QFrame* card = new QFrame;
@@ -87,12 +93,15 @@ namespace LanguageTrainer
 			connect(m_words, &QLabel::linkHovered, this, &CListenRepeatView::OnWordHovered);
 			cardLayout->addWidget(m_phrase);
 			cardLayout->addWidget(m_words);
+			// a grey panel, not a white one: it shows the phrase, nothing is typed into it
+			card->setObjectName(QStringLiteral("phraseCard"));
+			card->setStyleSheet(QStringLiteral("QFrame#phraseCard { background: #e4e4e4; border: 1px solid #c4c4c4; border-radius: 4px; }"));
 
 			// -- the commands --
 			m_listen = new QPushButton(tr("Listen"));
 			m_slowly = new QPushButton(tr("Slowly"));
 			m_record = new QPushButton(tr("Record"));
-			m_playTake = new QPushButton(tr("My recording"));
+			m_playTake = new QPushButton(tr("Play my recording"));
 			m_next = new QPushButton(tr("Next phrase"));
 			m_retry = new QPushButton(tr("Try again"));
 			// "Record" and "Stop", "Start" and "Next phrase" share a button: one width
@@ -114,7 +123,6 @@ namespace LanguageTrainer
 			m_level->setRange(0, 100);
 			m_level->setTextVisible(false);
 			m_level->setFixedHeight(8);
-			m_activity = new QLabel;
 			m_note = new QLabel;
 			m_note->setWordWrap(true);
 
@@ -124,19 +132,25 @@ namespace LanguageTrainer
 			m_mark->setMinimumWidth(m_mark->fontMetrics().horizontalAdvance(QStringLiteral("100")) + 8);
 			m_verdict = new QLabel;
 			m_verdict->setFont(Scaled(m_verdict->font(), 1.3, true));
-			m_details = new QLabel;
-			m_details->setWordWrap(true);
-			m_details->setTextFormat(Qt::RichText);
-			m_details->setTextInteractionFlags(Qt::TextSelectableByMouse);
+			m_workOn = new QLabel;
+			m_workOn->setWordWrap(true);
+			m_workOn->setTextFormat(Qt::RichText);
 			QVBoxLayout* verdictColumn = new QVBoxLayout;
 			verdictColumn->addWidget(m_verdict);
-			verdictColumn->addWidget(m_details, 1);
+			verdictColumn->addWidget(m_workOn);
 			QHBoxLayout* result = new QHBoxLayout;
 			result->addWidget(m_mark, 0, Qt::AlignTop);
 			result->addSpacing(12);
 			result->addLayout(verdictColumn, 1);
+			// word by word; scrolls when the phrase is long
+			m_details = new QTextBrowser;
+			m_details->setOpenLinks(false);
+			m_details->setPlaceholderText(tr("After a recording: each word with the sounds that were expected and the sounds that were heard."));
+			m_details->setMinimumHeight(fontMetrics().lineSpacing() * 5);
+			connect(m_details, &QTextBrowser::anchorClicked, this, &CListenRepeatView::OnDetailsLink);
 
 			QVBoxLayout* left = new QVBoxLayout;
+			left->setSpacing(8);   // (a nested layout would take the 20 between the two columns)
 			left->addWidget(heading);
 			left->addWidget(m_notice);
 			left->addWidget(new QLabel(tr("Your text")));
@@ -145,10 +159,9 @@ namespace LanguageTrainer
 			left->addWidget(card);
 			left->addLayout(commands);
 			left->addWidget(m_level);
-			left->addWidget(m_activity);
 			left->addWidget(m_note);
 			left->addLayout(result);
-			left->addStretch(1);
+			left->addWidget(m_details, 1);
 
 			// -- the session --
 			QLabel* sessionHeading = new QLabel(tr("This session"));
@@ -160,6 +173,7 @@ namespace LanguageTrainer
 			m_history->setToolTip(tr("Double-click a phrase to practise it again."));
 			connect(m_history, &QListWidget::itemActivated, this, &CListenRepeatView::OnHistoryActivated);
 			QVBoxLayout* right = new QVBoxLayout;
+			right->setSpacing(6);
 			right->addWidget(sessionHeading);
 			right->addWidget(m_stats);
 			right->addWidget(m_history, 1);
@@ -207,7 +221,7 @@ namespace LanguageTrainer
 			}
 
 			// a word-wrapped label asks for the width of its whole text: do not let one widen the window
-			for (QLabel* label : { m_notice, m_phrase, m_words, m_activity, m_note, m_details, m_stats })
+			for (QLabel* label : { m_notice, m_phrase, m_words, m_activity, m_note, m_workOn, m_stats })
 				label->setMinimumWidth(120);
 
 			m_timer = new QTimer(this);
@@ -385,6 +399,20 @@ namespace LanguageTrainer
 				m_session->SpeakWord(QUrl::fromPercentEncoding(link.toUtf8()).toStdString());
 		}
 
+		// In the word table: a word speaks it as it should sound, the arrow after what was heard
+		// plays that word from the recording.
+		void CListenRepeatView::OnDetailsLink(const QUrl& link)
+		{
+			if (!m_session)
+				return;
+			const QString target = link.toString();
+			if (target.startsWith(QStringLiteral("own:")))
+				m_session->PlayWord(size_t(target.mid(4).toUInt()));
+			else if (target.startsWith(QStringLiteral("say:")))
+				m_session->SpeakWord(QUrl::fromPercentEncoding(target.mid(4).toUtf8()).toStdString());
+			OnTimer();
+		}
+
 		// Over a word: its phones, expected and heard.
 		void CListenRepeatView::OnWordHovered(const QString& link)
 		{
@@ -420,6 +448,7 @@ namespace LanguageTrainer
 		{
 			m_note->setText(text);
 			m_note->setStyleSheet(problem ? QStringLiteral("color: #c62828;") : QString());
+			m_note->setVisible(!text.isEmpty());   // no empty line above the result
 		}
 
 		void CListenRepeatView::OnTimer()
@@ -513,7 +542,7 @@ namespace LanguageTrainer
 			case EState::Preparing: activity = tr("Preparing the phrase..."); break;
 			case EState::PlayingPrompt: activity = tr("Listen..."); break;
 			case EState::Recording:
-				activity = status.speechHeard ? tr("Recording  %1 s  - it stops by itself when you finish").arg(status.recordingSeconds, 0, 'f', 1)
+				activity = status.speechHeard ? tr("Recording  %1 s").arg(status.recordingSeconds, 0, 'f', 1)
 					: tr("Recording  %1 s  - speak now").arg(status.recordingSeconds, 0, 'f', 1);
 				break;
 			case EState::PlayingTake: activity = tr("Your recording..."); break;
@@ -562,7 +591,8 @@ namespace LanguageTrainer
 			{
 				m_mark->setText(QString());
 				m_verdict->setText(QString());
-				m_details->setText(QString());
+				m_details->clear();
+				m_workOn->setText(QString());
 				m_words->setText(QString());
 				m_wordDetails.clear();
 				return;
@@ -572,7 +602,8 @@ namespace LanguageTrainer
 				m_mark->setText(QString());
 				m_verdict->setStyleSheet(QString());
 				m_verdict->setText(tr("Recorded (not scored)"));
-				m_details->setText(QString());
+				m_details->clear();
+				m_workOn->setText(QString());
 				m_words->setText(QString());
 				return;
 			}
@@ -596,8 +627,7 @@ namespace LanguageTrainer
 			}
 			m_words->setText(words);
 
-			QString details = tr("Expected: %1<br>Heard: %2").arg(QString::fromStdString(result.expected).toHtmlEscaped(),
-				QString::fromStdString(result.heard).toHtmlEscaped());
+			QString workOn;
 			if (!result.workOn.empty())
 			{
 				QStringList phones;
@@ -606,9 +636,48 @@ namespace LanguageTrainer
 					const QString phone = QStringLiteral("<b>%1</b>").arg(QString::fromStdString(item.phone).toHtmlEscaped());
 					phones << (item.exampleWord.empty() ? phone : tr("%1 as in %2").arg(phone, QString::fromStdString(item.exampleWord).toHtmlEscaped()));
 				}
-				details += tr("<br>Work on: %1").arg(phones.join(QStringLiteral(", ")));
+				workOn = tr("Work on: %1").arg(phones.join(QStringLiteral(", ")));
 			}
-			m_details->setText(details);
+			m_workOn->setText(workOn);
+
+			// each word with its sounds: what was expected, what was heard
+			QString table = QStringLiteral("<table cellspacing=\"0\" cellpadding=\"3\">"
+				"<tr><th align=\"left\">%1&nbsp;&nbsp;&nbsp;</th><th align=\"left\">%2&nbsp;&nbsp;&nbsp;</th><th align=\"left\">%3</th></tr>")
+				.arg(tr("Word"), tr("Expected"), tr("Heard"));
+			bool anyOwn = false;
+			size_t index = 0;
+			for (const SPracticeWord& word : result.words)
+			{
+				const size_t row = index++;
+				const QString heard = word.heard.empty() ? tr("(nothing)") : QString::fromStdString(word.heard).toHtmlEscaped();
+				// the heard sounds in the word's colour when they differ from the expected ones
+				const bool same = word.heard == word.expected;
+				const QString text = QString::fromStdString(word.word);
+				// the arrow: this word as it was said
+				const QString own = word.canPlay
+					? QStringLiteral("&nbsp;&nbsp;&nbsp;<a href=\"own:%1\" style=\"color:#2e7d32; text-decoration:none;\">%2</a>").arg(row).arg(QString::fromUtf8("\xE2\x96\xB6"))
+					: QString();
+				anyOwn = anyOwn || word.canPlay;
+				// the arrow after the expected sounds: the word as it should sound
+				const QString link = QString::fromUtf8(QUrl::toPercentEncoding(text));
+				const QString model = QStringLiteral("&nbsp;&nbsp;&nbsp;<a href=\"say:%1\" style=\"color:#1565c0; text-decoration:none;\">%2</a>")
+					.arg(link, QString::fromUtf8("\xE2\x96\xB6"));
+				table += QStringLiteral("<tr><td><b><a href=\"say:%5\" style=\"color:%1; text-decoration:none;\">%2</a></b>&nbsp;&nbsp;&nbsp;</td>"
+					"<td>%3%7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>%4%6</td></tr>")
+					.arg(Colour(word.tone), text.toHtmlEscaped(), QString::fromStdString(word.expected).toHtmlEscaped(),
+						same ? heard : QStringLiteral("<span style=\"color:%1;\">%2</span>").arg(Colour(word.tone == ETone::Good ? ETone::Neutral : word.tone), heard),
+						link, own, model);
+			}
+			table += QStringLiteral("</table>");
+			const QString arrow = QString::fromUtf8("\xE2\x96\xB6");
+			table += anyOwn
+				? tr("<p style=\"color:#606060;\"><span style=\"color:#1565c0;\">%1</span> after the expected sounds: the word as it should sound. "
+					"<span style=\"color:#2e7d32;\">%1</span> after the heard sounds: the word as you said it.</p>").arg(arrow)
+				: tr("<p style=\"color:#606060;\"><span style=\"color:#1565c0;\">%1</span> after the expected sounds: the word as it should sound.</p>").arg(arrow);
+			if (result.words.empty())
+				table = tr("<p>Expected: %1<br>Heard: %2</p>").arg(QString::fromStdString(result.expected).toHtmlEscaped(),
+					QString::fromStdString(result.heard).toHtmlEscaped());
+			m_details->setHtml(table);
 		}
 
 		void CListenRepeatView::ShowHistory()

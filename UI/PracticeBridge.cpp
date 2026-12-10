@@ -46,6 +46,11 @@ namespace LanguageTrainer
 				{
 					m_text = ReadText();
 					m_session = m_context->CreateTrainingSession();
+					// A take is scored as soon as it is recorded; it is played back on request
+					// (PlayTake), not by itself first.
+					session::SSessionConfig config = m_session->GetConfig();
+					config.playBackTake = false;
+					m_session->Configure(config);
 					ApplyText();
 				}
 
@@ -110,6 +115,17 @@ namespace LanguageTrainer
 				bool SpeakWord(const std::string& word) override { return m_session->SpeakWord(word, true); }
 				bool Record() override { return m_session->StartAttempt(); }
 				bool PlayTake() override { return m_session->PlayTake(); }
+
+				bool PlayWord(size_t index) override
+				{
+					const session::SAttemptPtr attempt = m_shown;
+					if (!attempt || index >= attempt->result.words.size())
+						return false;
+					const scoring::SWordScore& word = attempt->result.words[index];
+					if (word.startSeconds < 0.0 || word.endSeconds <= word.startSeconds)
+						return false;
+					return m_session->PlayTakePart(attempt, word.startSeconds, word.endSeconds);
+				}
 				bool Reload() override { return m_session->Reload(); }
 
 				bool Stop() override
@@ -204,6 +220,7 @@ namespace LanguageTrainer
 							: score.level == scoring::EWordLevel::Ok ? ETone::Warning : ETone::Bad;
 						word.expected = Join(score.expected);
 						word.heard = Join(score.heard);
+						word.canPlay = attempt->recording && score.startSeconds >= 0.0 && score.endSeconds > score.startSeconds;
 						result.words.push_back(word);
 					}
 					result.expected = Join(attempt->result.expectedPhones);

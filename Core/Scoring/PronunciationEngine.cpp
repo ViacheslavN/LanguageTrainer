@@ -177,6 +177,7 @@ namespace LanguageTrainer
 
 						SPronunciationResult result = m_scorer->Score(words, heard.phones, options);
 						result.audioSeconds = double(take.size()) / double(asr::IPhonemeRecognizer::SampleRate);
+						LocateWords(result, heard.frameSeconds);
 						result.recognizeSeconds = recognizeSeconds;
 						result.analyzeSeconds = SecondsSince(started);
 						return result;

@@ -27,7 +27,7 @@ namespace LanguageTrainer
 			, m_core(core)
 		{
 			setWindowTitle(tr("LanguageTrainer"));
-			resize(1100, 700);
+			resize(1100, 760);
 
 			m_navigation = new QListWidget;
 			m_navigation->setFixedWidth(190);

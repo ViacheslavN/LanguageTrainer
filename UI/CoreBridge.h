@@ -191,6 +191,7 @@ namespace LanguageTrainer
 			ETone tone = ETone::Neutral;
 			std::string expected;      // its phones, "h ə l oʊ"
 			std::string heard;
+			bool canPlay = false;      // IPracticeSession::PlayWord: its place in the recording is known
 		};
 
 		// A phone to practise, with a word that has it.
@@ -311,6 +312,9 @@ namespace LanguageTrainer
 			virtual bool Record() = 0;
 			virtual bool Stop() = 0;                             // the recording (it is scored) or what plays
 			virtual bool PlayTake() = 0;                         // the last recording
+			// The word of the result shown (an index into SPracticeResult::words) as the user
+			// said it: that stretch of the recording. False when its place is not known.
+			virtual bool PlayWord(size_t index) = 0;
 			virtual bool Reload() = 0;                           // after state Error
 
 			virtual SPracticeStatus GetStatus() = 0;

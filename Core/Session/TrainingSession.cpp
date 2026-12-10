@@ -344,6 +344,31 @@ namespace LanguageTrainer
 					return true;
 				}
 
+				bool PlayTakePart(const SAttemptPtr& attempt, double startSeconds, double endSeconds) override
+				{
+					{
+						std::lock_guard<std::mutex> lock(m_mutex);
+						const SAttemptPtr take = attempt ? attempt : m_lastTake;
+						if (!Interruptible() || !take || !take->recording || take->recording->samples.empty())
+							return false;
+						const audio::SUtterance& recording = *take->recording;
+						const double rate = double(recording.format.sampleRate) * double((std::max)(1u, uint32_t(recording.format.channels)));
+						const size_t frame = (std::max)(size_t(1), size_t(recording.format.channels));
+						size_t from = size_t((std::max)(0.0, startSeconds) * rate);
+						size_t to = endSeconds <= startSeconds ? 0 : size_t(endSeconds * rate);
+						from -= from % frame;
+						to = (std::min)(to - to % frame, recording.samples.size());
+						if (from >= to)
+							return false;
+						const audio::SAudioClipPtr clip = std::make_shared<audio::SAudioClip>(
+							std::vector<float>(recording.samples.begin() + ptrdiff_t(from), recording.samples.begin() + ptrdiff_t(to)), recording.format);
+						const uint64_t token = BeginPlaying(EPlayback::Take);
+						PostLocked([this, clip, token](const common::ICancelToken&) { PlayPlain(clip, token); });
+					}
+					Notify();
+					return true;
+				}
+
 				bool StopPlayback() override
 				{
 					std::lock_guard<std::mutex> lock(m_mutex);

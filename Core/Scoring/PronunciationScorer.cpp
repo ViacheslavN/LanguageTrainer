@@ -99,7 +99,8 @@ namespace LanguageTrainer
 				private:
 					class CCosts;
 
-					std::vector<std::string> Spoken(const asr::TRecognizedPhones& recognized) const;
+					typedef std::vector<std::pair<uint32_t, uint32_t>> TFrames;
+					std::vector<std::string> Spoken(const asr::TRecognizedPhones& recognized, TFrames* frames = nullptr) const;
 					SAlignment AlignAndScore(CCosts& costs, const std::vector<std::string>& reference,
 						const std::vector<std::string>& spoken, const double* good) const;
 
@@ -152,17 +153,41 @@ namespace LanguageTrainer
 
 				// The recognizer phones the scorer uses: the confidence gate (only when
 				// insertionConfidenceMin > 0), then the same tokenizing and folding as the reference.
-				std::vector<std::string> CScorer::Spoken(const asr::TRecognizedPhones& recognized) const
+				// 'frames', when asked for, gets the recognizer frames of each returned phone; it is
+				// left empty when they cannot be told (the folding joined sounds of two tokens).
+				std::vector<std::string> CScorer::Spoken(const asr::TRecognizedPhones& recognized, TFrames* frames) const
 				{
 					std::vector<std::string> tokens;
+					std::vector<const asr::SRecognizedPhone*> kept;
 					tokens.reserve(recognized.size());
 					for (const asr::SRecognizedPhone& phone : recognized)
 					{
 						if (m_calibration.insertionConfidenceMin > 0 && !(double(phone.confidence) >= m_calibration.insertionConfidenceMin))
 							continue;
 						tokens.push_back(phone.ipa);
+						kept.push_back(&phone);
 					}
-					return phonetics::NormalizeRecognized(tokens);
+					std::vector<std::string> spoken = phonetics::NormalizeRecognized(tokens);
+					if (frames != nullptr)
+					{
+						// token by token the folding gives the same phones as all at once, unless it
+						// joined across tokens: then the frames are not known
+						frames->clear();
+						std::vector<std::string> separately;
+						for (size_t i = 0; i < tokens.size(); ++i)
+						{
+							// (the token twice: a single one would be read as running text, not as a token)
+							const std::vector<std::string> twice = phonetics::NormalizeRecognized({ tokens[i], tokens[i] });
+							for (size_t k = 0; k < twice.size() / 2; ++k)
+							{
+								separately.push_back(twice[k]);
+								frames->emplace_back(kept[i]->firstFrame, kept[i]->lastFrame);
+							}
+						}
+						if (separately != spoken)
+							frames->clear();
+					}
+					return spoken;
 				}
 
 				std::pair<std::vector<TPair>, double> CScorer::EditAlignment(CCosts& costs, const std::vector<std::string>& reference,
@@ -377,7 +402,8 @@ namespace LanguageTrainer
 						reference.insert(reference.end(), group.phones.begin(), group.phones.end());
 					if (reference.empty())
 						throw CommonLib::CExcBase("Scorer: the phrase has no phonemes");
-					const std::vector<std::string> spoken = Spoken(recognized);
+					TFrames frames;   // of each spoken phone; empty: unknown
+					const std::vector<std::string> spoken = Spoken(recognized, &frames);
 
 					// Ceiling mode: the TTS take's own per-phone distance is the "flawless" anchor.
 					double ceilingGood = 0.0;
@@ -418,6 +444,7 @@ namespace LanguageTrainer
 						wordOf.insert(wordOf.end(), groups[wi].phones.size(), int32_t(wi));
 					}
 					size_t referenceIndex = 0;
+					size_t spokenIndex = 0;
 					for (const TPair& pair : aligned.pairs)
 					{
 						SPhoneAlignment step;
@@ -433,6 +460,14 @@ namespace LanguageTrainer
 								SWordScore& word = result.words[size_t(wi)];
 								if (!pair.second.empty())
 								{
+									if (spokenIndex < frames.size())
+									{
+										// where the word is in the take
+										const int32_t first = int32_t(frames[spokenIndex].first);
+										const int32_t last = int32_t(frames[spokenIndex].second);
+										word.firstFrame = word.firstFrame < 0 ? first : (std::min)(word.firstFrame, first);
+										word.lastFrame = (std::max)(word.lastFrame, last);
+									}
 									word.heard.push_back(pair.second);
 									if (step.cost < m_calibration.recallMaxDistance)
 										++word.recalled;
@@ -442,6 +477,8 @@ namespace LanguageTrainer
 							++referenceIndex;
 						}
 						result.alignment.push_back(std::move(step));
+						if (!pair.second.empty())
+							++spokenIndex;
 
 						if (!pair.second.empty())
 						{
@@ -622,6 +659,34 @@ namespace LanguageTrainer
 				c.bucketPercent = { { 0, { 0.0, 30.0 } }, { 1, { 30.0, 55.0 } }, { 2, { 55.0, 75.0 } },
 					{ 3, { 75.0, 90.0 } }, { 4, { 90.0, 95.0 } }, { 5, { 95.0, 100.0 } } };
 				return c;
+			}
+
+			void LocateWords(SPronunciationResult& result, double frameSeconds)
+			{
+				const double before = 0.25;   // seconds at most before the first sound,
+				const double after = 0.35;    // and after the last one
+				std::vector<SWordScore*> located;
+				for (SWordScore& word : result.words)
+				{
+					word.startSeconds = word.endSeconds = -1.0;
+					if (word.firstFrame >= 0 && word.lastFrame >= word.firstFrame)
+						located.push_back(&word);
+				}
+				for (size_t i = 0; i < located.size(); ++i)
+				{
+					const double first = double(located[i]->firstFrame) * frameSeconds;
+					const double last = double(located[i]->lastFrame + 1) * frameSeconds;
+					double start = first - before;
+					double end = last + after;
+					if (i > 0)
+						start = (std::max)(start, (double(located[i - 1]->lastFrame + 1) * frameSeconds + first) / 2.0);
+					if (i + 1 < located.size())
+						end = (std::min)(end, (last + double(located[i + 1]->firstFrame) * frameSeconds) / 2.0);
+					located[i]->startSeconds = (std::max)(0.0, (std::min)(start, first));
+					located[i]->endSeconds = (std::max)(end, last);
+					if (result.audioSeconds > 0.0)
+						located[i]->endSeconds = (std::min)(result.audioSeconds, located[i]->endSeconds);
+				}
 			}
 
 			IPronunciationScorerFactoryPtr CreatePronunciationScorerFactory()

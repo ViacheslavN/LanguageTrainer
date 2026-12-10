@@ -170,6 +170,9 @@ namespace LanguageTrainer
 				virtual bool PlayPrompt(bool slow = false) = 0;
 				virtual bool SpeakWord(const std::string& word, bool slow) = 0;   // a word of the phrase, an example word
 				virtual bool PlayTake(const SAttemptPtr& attempt = nullptr) = 0;  // null: the last take
+				// A stretch of a take, in seconds from its start (a word as it was said:
+				// scoring::SWordScore::startSeconds / endSeconds). Shown as playback Take.
+				virtual bool PlayTakePart(const SAttemptPtr& attempt, double startSeconds, double endSeconds) = 0;
 				virtual bool StopPlayback() = 0;                   // a take played before analysis is still analysed
 
 				virtual bool StartAttempt() = 0;

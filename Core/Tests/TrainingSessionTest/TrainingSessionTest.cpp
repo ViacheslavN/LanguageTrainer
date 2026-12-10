@@ -749,6 +749,17 @@ namespace
 		CHECK(rig.WaitState(ESessionState::Ready));
 		rig.player->scale = 0.05;
 
+		// a stretch of the take (a word as it was said): only those samples are played
+		const size_t takeSamples = rig.Status().lastAttempt->recording->samples.size();
+		CHECK(rig.session->PlayTakePart(nullptr, 0.25, 0.75));
+		CHECK(rig.WaitFor([&](const SSessionStatus&) { return rig.player->Played().back()->samples.size() == 8000; }));
+		CHECK(rig.WaitState(ESessionState::Ready));
+		// to the end of the take when the stretch runs past it; nothing for an empty or reversed one
+		CHECK(rig.session->PlayTakePart(rig.Status().lastAttempt, 0.5, 1000.0));
+		CHECK(rig.WaitFor([&](const SSessionStatus&) { return rig.player->Played().back()->samples.size() == takeSamples - 8000; }));
+		CHECK(rig.WaitState(ESessionState::Ready));
+		CHECK(!rig.session->PlayTakePart(nullptr, 0.5, 0.5) && !rig.session->PlayTakePart(nullptr, 0.7, 0.2) && !rig.session->PlayTakePart(nullptr, 5000.0, 6000.0));
+
 		// a playback that fails is a notice, not a hang
 		rig.player->failNext = true;
 		CHECK(rig.session->PlayPrompt(false));

@@ -36,6 +36,12 @@ namespace LanguageTrainer
 
 			typedef std::shared_ptr<const IPronunciationScorer> IPronunciationScorerPtr;
 
+			// Fills SWordScore::startSeconds / endSeconds from the words' frames: the stretch of
+			// the take to play to hear each word as it was said. A recognizer frame marks about
+			// the middle of a sound, so the stretch reaches halfway to the neighbouring words,
+			// but only a little beyond the word's own sounds. Needs result.audioSeconds.
+			void LocateWords(SPronunciationResult& result, double frameSeconds);
+
 			class IPronunciationScorerFactory
 			{
 			public:

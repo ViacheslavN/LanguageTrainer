@@ -14,7 +14,9 @@ class QListWidgetItem;
 class QPlainTextEdit;
 class QProgressBar;
 class QPushButton;
+class QTextBrowser;
 class QTimer;
+class QUrl;
 
 namespace LanguageTrainer
 {
@@ -25,9 +27,10 @@ namespace LanguageTrainer
 		//   Your text  [ pasted text                              ]   This session
 		//   Voice [v]  Speed [v]
 		//   the phrase, large                                        average, history
-		//   [Listen] [Slowly] [Record] [My recording] [Next phrase]
+		//   [Listen] [Slowly] [Record] [Play my recording] [Next phrase]
 		//   microphone level, what is happening
-		//   the mark, the words by colour, expected / heard phones, what to work on
+		//   the mark, the words by colour; word by word the expected and the heard sounds;
+		//   what to work on
 		//
 		// Keys (while the view is shown): Space or Ctrl+R record / stop, Ctrl+L listen,
 		// Ctrl+Shift+L slowly, Ctrl+P my recording, Ctrl+N next phrase. Space types a space
@@ -62,6 +65,7 @@ namespace LanguageTrainer
 			void OnSpeedChanged(int index);
 			void OnWordClicked(const QString& link);
 			void OnWordHovered(const QString& link);
+			void OnDetailsLink(const QUrl& link);
 			void OnHistoryActivated(QListWidgetItem* item);
 			void OnTimer();
 
@@ -98,7 +102,8 @@ namespace LanguageTrainer
 			QLabel* m_note = nullptr;           // the last notice or error
 			QLabel* m_mark = nullptr;
 			QLabel* m_verdict = nullptr;
-			QLabel* m_details = nullptr;        // expected / heard, work on
+			QLabel* m_workOn = nullptr;         // the sounds to practise
+			QTextBrowser* m_details = nullptr;  // word by word: expected and heard sounds; what to work on
 			QLabel* m_stats = nullptr;
 			QListWidget* m_history = nullptr;
 			QTimer* m_timer = nullptr;

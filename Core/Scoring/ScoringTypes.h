@@ -81,6 +81,16 @@ namespace LanguageTrainer
 				uint32_t recalled = 0;              // phones heard closer than recallMaxDistance
 				std::vector<std::string> expected;
 				std::vector<std::string> heard;
+
+				// Where the word is in the take: the recognizer frames of the first and the last
+				// of its heard phones (-1: none of its phones was heard, or the frames are not
+				// known), and by IPronunciationEngine the stretch to play to hear the word as it
+				// was said - widened to the neighbouring words, since a frame marks the middle of
+				// a sound, not its edges (-1: unknown).
+				int32_t firstFrame = -1;
+				int32_t lastFrame = -1;
+				double startSeconds = -1.0;
+				double endSeconds = -1.0;
 			};
 
 			// A phone the speaker should practise (the "work on" badges).

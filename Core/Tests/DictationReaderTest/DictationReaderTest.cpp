@@ -392,8 +392,8 @@ namespace
 			CHECK(rig.log->synthesized.front() == "When it rains,@0.70/v1");
 		}
 
-		// the time to write follows the words, not the mark: with real pauses the reader is
-		// still waiting after the first words when the mark has not been said yet
+		// the mark is named right after its words and the one pause to write follows it:
+		// with real pauses the reader has said both and is still waiting for the writer
 		rig.config.pauseScale = 1.0;      // words of 0.1 s: 0.1 * 4 + 1 = 1.4 s to write
 		reader = rig.Reader();
 		{
@@ -401,11 +401,12 @@ namespace
 			rig.log->played.clear();
 		}
 		CHECK(reader->Start("When it rains, we stay.", EReadMode::Dictation));
-		CHECK(WaitFor([&]() { return reader->GetStatus().state == EReaderState::Pausing; }));
-		std::this_thread::sleep_for(std::chrono::milliseconds(400));
-		CHECK((rig.log->Played() == TStrings{ "When it rains," }));
 		CHECK(WaitFor([&]() { return rig.log->Played().size() >= 2; }));
-		CHECK(rig.log->Played()[1] == "comma");
+		std::this_thread::sleep_for(std::chrono::milliseconds(700));
+		CHECK((rig.log->Played() == TStrings{ "When it rains,", "comma" }));
+		CHECK(reader->GetStatus().state == EReaderState::Pausing);
+		CHECK(WaitFor([&]() { return rig.log->Played().size() >= 3; }));
+		CHECK(rig.log->Played()[2] == "we stay.");
 		reader->Stop();
 	}
 
